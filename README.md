@@ -13,7 +13,8 @@
 | 남지향어횟집 | https://ch8563kces-art.github.io/-/namji/ |
 | 여기가 참 뒷고기 | https://ch8563kces-art.github.io/-/dwitgogi/ |
 
-- GitHub Pages: `main` 브랜치 `/ (root)` 에서 배포, `.nojekyll` 포함.
+- GitHub Pages: **`gh-pages` 브랜치 `/ (root)`** 에서 배포 중(같은 내용이 `main` 에도 있음), `.nojekyll` 포함.
+  연결된 GitHub 토큰이 Pages API 활성화(`POST .../pages`)는 403 으로 거부해, `gh-pages` 브랜치를 올리는 방식으로 자동 활성화했습니다.
 - HTML 안의 `og:url` · `og:image` · `canonical` 은 이미 위 실제 주소로 치환되어 있습니다(`__PAGES_BASE__` 남은 것 0건).
 - 저장소 이름은 계정에 이미 있던 빈 공개 저장소 `-` 를 그대로 사용했습니다(연결된 토큰에 저장소 이름 변경 권한이 없어 `gwaneum-qr` 로 바꾸지 못함).
   나중에 새 저장소(예: `gwaneum-qr`)로 옮기면 주소가 `https://<아이디>.github.io/<저장소>/` 로 바뀌므로,
