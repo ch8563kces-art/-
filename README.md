@@ -1,0 +1,92 @@
+# 대구 관음동 시범 가게 2곳 — 독립 웹(QR 안내) 페이지
+
+카톡·SNS에 링크를 붙여도 **`Pickle`** 대신 **가게 이름 + 대표 실사 사진 + 한 줄 설명**이 뜨도록 만든
+정적(GitHub Pages) 웹 페이지 폴더입니다. 별도 서버·프로그램 없이 HTML/이미지/음성 파일만으로 동작합니다.
+
+## ✅ 배포 현황 (2026-12-26 배포 완료)
+
+| 항목 | 값 |
+|---|---|
+| GitHub 저장소 | `ch8563kces-art/-` (공개) — https://github.com/ch8563kces-art/- |
+| 배포 기준 주소 | `https://ch8563kces-art.github.io/-/` |
+| 허브 | https://ch8563kces-art.github.io/-/ |
+| 남지향어횟집 | https://ch8563kces-art.github.io/-/namji/ |
+| 여기가 참 뒷고기 | https://ch8563kces-art.github.io/-/dwitgogi/ |
+
+- GitHub Pages: `main` 브랜치 `/ (root)` 에서 배포, `.nojekyll` 포함.
+- HTML 안의 `og:url` · `og:image` · `canonical` 은 이미 위 실제 주소로 치환되어 있습니다(`__PAGES_BASE__` 남은 것 0건).
+- 저장소 이름은 계정에 이미 있던 빈 공개 저장소 `-` 를 그대로 사용했습니다(연결된 토큰에 저장소 이름 변경 권한이 없어 `gwaneum-qr` 로 바꾸지 못함).
+  나중에 새 저장소(예: `gwaneum-qr`)로 옮기면 주소가 `https://<아이디>.github.io/<저장소>/` 로 바뀌므로,
+  아래 "옮길 때" 명령으로 주소만 한 번에 바꾸면 됩니다.
+
+## 폴더 구조
+
+```
+web_qr_pages/
+├── index.html                 # 대구 관음동 동네 맛집 안내 (허브, og:title: 대구 관음동 동네 맛집 안내)
+├── namji/                     # 2호 남지향어횟집 — 대구 북구 관음동로 39 · 053-326-3700
+│   ├── index.html             # <title> 남지향어횟집 — 대구 관음동 문화의 거리
+│   ├── og_namji.jpg           # 1200×630 대표 실사 사진 (exterior.jpg 간판 부분에서 만든 것)
+│   └── (실사 사진 · intro_voice.mp3 · calligraphy_jeongseong.png · seal.png)
+├── dwitgogi/                  # 1호 여기가 참 뒷고기 — 대구 북구 관음동로 73 · 010-3444-8537
+│   ├── index.html             # <title> 여기가 참 뒷고기 — 대구 관음동
+│   ├── og_dwitgogi.jpg        # 1200×630 대표 실사 사진 (sign.jpg 노란 간판에서 만든 것)
+│   └── (실사 사진 · intro.mp3 · hangyeol.png · seal.png)
+├── apply_base.sh              # (참고) 플레이스홀더 https://__PAGES_BASE__/ 일괄 치환 스크립트
+├── .nojekyll                  # GitHub Pages에서 Jekyll 처리 건너뛰기
+└── README.md
+```
+
+## 페이지별 제목 · 미리보기 문구 (실제 적용값)
+
+| 페이지 | `<title>` | `og:title` | `og:description` | `og:image` |
+|---|---|---|---|---|
+| 허브 | 대구 관음동 동네 맛집 안내 | 대구 관음동 동네 맛집 안내 | 관음동 문화의 거리 앞 시범 가게 2곳 — 여기가 참 뒷고기 · 남지향어횟집 | `namji/street_photo.jpg` (1400×788 실사) |
+| 남지 | 남지향어횟집 — 대구 관음동 문화의 거리 | 남지향어횟집 (대구 관음동) | 향어회·얼큰한 메기매운탕 전문 · 대구 북구 관음동로 39 · 053-326-3700 | `namji/og_namji.jpg` (1200×630 실사) |
+| 뒷고기 | 여기가 참 뒷고기 — 대구 관음동 | 여기가 참 뒷고기 (대구 관음동) | 대구 북구 관음동로 73 · 1분 소개, 메뉴, 10초 설문과 리뷰 | `dwitgogi/og_dwitgogi.jpg` (1200×630 실사) |
+
+(`og:image` 는 모두 `https://ch8563kces-art.github.io/-/...` 절대 주소로 들어가 있습니다.)
+
+## 옮길 때 — 주소 한 번에 바꾸기
+
+다른 저장소(예: `gwaneum-qr`)로 옮기면 HTML 3개 안의 주소를 한 줄로 바꿉니다.
+
+```bash
+sed -i.bak 's#https://ch8563kces-art\.github\.io/-/#https://<새아이디>.github.io/<새저장소>/#g' web_qr_pages/index.html web_qr_pages/namji/index.html web_qr_pages/dwitgogi/index.html && find web_qr_pages -name '*.bak' -delete
+```
+
+처음부터 플레이스홀더(`https://__PAGES_BASE__/`) 상태로 되돌려 쓰려면 아래 스크립트를 씁니다.
+
+```bash
+bash web_qr_pages/apply_base.sh <깃허브아이디> <저장소이름>
+# 예: bash web_qr_pages/apply_base.sh ch8563kces-art gwaneum-qr
+```
+
+치환 후 남은 주소가 없는지 확인:
+
+```bash
+grep -rn 'https://__PAGES_BASE__/' web_qr_pages --include='*.html' || echo "남은 플레이스홀더 0건"
+```
+
+> `og:image` 는 카카오·페이스북 등이 상대경로를 읽지 못하므로 **반드시 절대 주소**여야 합니다.
+> 배포 후 페이지의 "카톡·SNS에 가게 공유하기" 버튼은 지금 열린 실제 주소를 자동으로 쓰므로 주소가 바뀌어도 올바른 주소가 복사됩니다.
+> 예전 카톡 미리보기가 남아 있으면 [Kakao 공유 디버거](https://developers.kakao.com/tool/debugger/sharing)에 주소를 넣어 캐시를 다시 읽게 하거나 주소 끝에 `?v=2` 를 붙여 새로 공유해 보세요.
+
+## 이번에 바꾼 것 / 점검한 것
+
+- **OG·트위터 카드 태그 추가**: `og:title`, `og:description`, `og:image`(1200×630, `og:image:width/height`), `og:url`, `og:type`, `og:site_name`, `og:locale`, `twitter:card=summary_large_image` 등. `<title>`·`<link rel="canonical">` 도 새 주소 기준으로 정리.
+- **대표 사진 2장 직접 생성 (실사만 사용, AI 이미지 없음)**
+  - `namji/og_namji.jpg` ← `mini-apps/namji-bbq/exterior.jpg` (960×1705)의 간판 부분을 1200×630 으로 잘라 만듦
+  - `dwitgogi/og_dwitgogi.jpg` ← `mini-apps/dwitgogi-bbq/sign.jpg` (1500×849)를 1200×630 으로 잘라 만듦
+  - 허브의 `og:image` 는 이미 있는 실사 `namji/street_photo.jpg` (관음동 문화의 거리 포토존) 를 그대로 씀
+- **독립 브라우저용 정리**: Pickle 전용 속성(`data-wide`) 제거, Pickle 공유 주소(`pickle.com/m/...`) 제거,
+  제목 글꼴 `Jua` 를 Google Fonts 에서 불러오도록 추가(못 불러오면 시스템 글꼴로 자동 대체), 이모지 파비콘 추가,
+  푸터에 "← 대구 관음동 동네 맛집 안내" 링크 추가.
+- **개인 홍보·개인 전화번호 0건**: `010-2743-3466` 없음. (뒷고기 페이지의 `010-3444-8537` 은 가게 대표번호)
+- **파일명 대소문자 대조**: HTML이 참조하는 모든 이미지·음성 파일이 폴더 안에 정확한 이름으로 있음(깨진 경로 0건).
+- 모든 외부 링크(지도·설문·리뷰)는 표준 `https://` 주소만 사용하며 `pickle://`·앱 전용 스킴은 없음.
+
+## 원본
+
+- `mini-apps/namji-bbq/` (남지향어횟집), `mini-apps/dwitgogi-bbq/` (여기가 참 뒷고기)
+- 이 폴더의 HTML·사진·음성은 위 원본에서 복사하고 위 항목만 수정한 것입니다. 원본은 그대로 유지했습니다.
