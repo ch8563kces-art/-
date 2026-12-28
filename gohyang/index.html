@@ -460,6 +460,28 @@
   .go-arrow{margin-left:auto;font-weight:900;font-size:1.15rem;line-height:1;flex:none;padding-left:.3rem;}
   .foot-link{margin-top:.5rem;font-size:.88rem;font-weight:800;}
   .foot-link a{color:var(--ochre-deep);text-decoration:none;}
+
+  /* ── 1.6 15초 음식 영상 (이 화면에서 바로 재생 · 유튜브로 안 넘어감) ── */
+  .vfilm{
+    margin-top:1rem;padding:1.05rem .9rem 1rem;
+    background:linear-gradient(180deg,#FFFDF6 0%,#FBF0DA 100%);
+    border:1px solid var(--line);border-radius:24px;box-shadow:var(--shadow);
+  }
+  .vfilm-head{display:flex;align-items:center;gap:.5rem;}
+  .vfilm-head .bar{width:.32rem;height:1.2em;border-radius:4px;background:var(--ochre);flex:none;}
+  .vfilm-head h2{font-size:1.34rem;color:var(--ochre-deep);}
+  .vfilm-head h2 em{font-style:normal;color:var(--red);}
+  .vfilm-stage{display:flex;justify-content:center;margin-top:.75rem;}
+  .vfilm video{
+    display:block;width:100%;max-width:280px;aspect-ratio:9/16;height:auto;
+    background:#1C130C;border:2px solid #D9B67C;border-radius:18px;
+    box-shadow:0 12px 26px rgba(42,28,18,.24);object-fit:cover;
+  }
+  html.lg .vfilm video{max-width:312px;}
+  .vfilm-note{margin-top:.6rem;font-size:.87rem;font-weight:700;color:var(--ink-faint);line-height:1.55;text-align:center;word-break:keep-all;}
+  .vfilm-note b{color:var(--ochre-deep);font-weight:800;}
+  .foot-yt{margin-top:.45rem;font-size:.76rem;font-weight:700;line-height:1.4;}
+  .foot-yt a{color:var(--ink-faint);text-decoration:none;border-bottom:1px dotted #B99B6F;}
 </style>
 </head>
 <body>
@@ -518,6 +540,23 @@
           <p>따뜻한 한 그릇, 고향의 맛으로 모시겠습니다. 원조 고향맛 뚝배기였습니다.</p>
         </div>
       </details>
+    </div>
+  </section>
+
+  <!-- ── 1.6 15초 음식 영상 (페이지 안에서 바로 재생 · 유튜브로 이탈 없음) ── -->
+  <section class="wrap" id="film" aria-labelledby="filmTitle">
+    <div class="vfilm">
+      <div class="vfilm-head">
+        <span class="bar" aria-hidden="true"></span>
+        <h2 id="filmTitle">🎬 15초 <em>음식 영상 보기</em></h2>
+      </div>
+      <div class="vfilm-stage">
+        <video id="gohyangFilm" controls playsinline webkit-playsinline preload="metadata" poster="gohyang_shorts_poster.jpg" width="720" height="1280" aria-label="원조 고향맛 뚝배기 15초 음식 영상 — 보글보글 우거지뼈찜, 오삼불고기, 두부조림, 가게 간판">
+          <source src="gohyang_shorts.mp4" type="video/mp4">
+          이 브라우저에서는 영상이 재생되지 않습니다.
+        </video>
+      </div>
+      <p class="vfilm-note"><b>이 화면에서 바로 재생됩니다</b> · 끝나면 아래 설문·리뷰도 바로 눌러 주세요</p>
     </div>
   </section>
 
@@ -787,6 +826,7 @@
     <div class="wrap">
       <p class="foot-note">원조 고향맛 뚝배기 · 대구 북구 칠곡중앙대로77길 6-11, 1층 · <span>010-3353-7774</span><br>영업시간 오전 10시 ~ 오후 10시<br>가격·사진 출처: 2026년 12월 가게 메뉴판·실사 사진</p>
       <p class="foot-link"><a href="../">← 동네 맛집 안내</a></p>
+      <p class="foot-yt"><a href="https://youtube.com/shorts/5C2becU-Uqs" target="_blank" rel="noopener">유튜브에서도 보기 ↗</a></p>
     </div>
   </footer>
 </main>
@@ -928,6 +968,13 @@
   introAudio.addEventListener('ended', function(){ introAudio.currentTime = 0; vPaint(); });
   introAudio.addEventListener('timeupdate', vNote);
   vPaint();
+
+  /* 15초 음식 영상 — 소개 음성과 서로 겹치지 않게 */
+  var film = document.getElementById('gohyangFilm');
+  if (film) {
+    film.addEventListener('play', pauseIntro);
+    introAudio.addEventListener('play', function(){ try { film.pause(); } catch(e){} });
+  }
 
   /* 카톡·SNS 가게 공유 (navigator.share → 실패/차단 시 주소 복사 안내) */
   var shareBtn = document.getElementById('shareBtn');
