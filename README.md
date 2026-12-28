@@ -39,6 +39,8 @@ web_qr_pages/
 │   ├── og_gohyang.jpg         # 1200×630 대표 실사 사진 (우거지뼈찜 사진 크롭)
 │   ├── food_urgeoji.jpg / food_osam.jpg / food_dubu.jpg   # 대표 음식 3선 실사 사진
 │   ├── intro_gohyang.mp3      # 1분 가게 소개 음성 (ko-KR-SunHiNeural, 44초, 80kbps, -14 LUFS)
+│   ├── gohyang_shorts.mp4     # 15초 음식 영상 웹용 (720×1280 · H.264 CRF25 · AAC 96k · 15.5초 · 2.67MiB · faststart)
+│   ├── gohyang_shorts_poster.jpg  # 영상 포스터 썸네일 (720×1280 · 123KB)
 │   └── (간판·외관·홀·메뉴판 실사 사진 · calligraphy_on.png · seal.png)
 ├── apply_base.sh              # (참고) 플레이스홀더 https://__PAGES_BASE__/ 일괄 치환 스크립트
 ├── .nojekyll                  # GitHub Pages에서 Jekyll 처리 건너뛰기
@@ -82,6 +84,8 @@ grep -rn 'https://__PAGES_BASE__/' web_qr_pages --include='*.html' || echo "남�
 > 예전 카톡 미리보기가 남아 있으면 [Kakao 공유 디버거](https://developers.kakao.com/tool/debugger/sharing)에 주소를 넣어 캐시를 다시 읽게 하거나 주소 끝에 `?v=2` 를 붙여 새로 공유해 보세요.
 
 ## 이번에 바꾼 것 / 점검한 것
+
+- **2026-12-29 원조 고향맛 뚝배기 15초 음식 영상 추가**: 간판 아래 `🔊 1분 가게 소개` 음성 카드 바로 아래(`대표 음식 3선` 위)에 `🎬 15초 음식 영상 보기` 카드 추가. `gohyang_shorts.mp4`(720×1280 · H.264 High · 15.5초 · 2,799,423바이트 = 2.67MiB · `-movflags +faststart`)와 포스터 `gohyang_shorts_poster.jpg`(720×1280 · 125,667바이트)를 `gohyang/` 안에 넣고 `<video controls playsinline preload="metadata">` 로 **페이지 안에서 바로 재생**(유튜브 앱으로 이탈 없음). 영상을 재생하면 1분 소개 음성이 멈추고, 반대도 마찬가지. 영상 아래 *"이 화면에서 바로 재생됩니다 · 끝나면 아래 설문·리뷰도 바로 눌러 주세요"* 한 줄, 푸터 맨 아래 작게 `유튜브에서도 보기 ↗`(`https://youtube.com/shorts/5C2becU-Uqs`) 링크 한 줄. `namji/`·`dwitgogi/` 는 그대로 두었습니다.
 
 - **2026-12-28 원조 고향맛 뚝배기 1분 가게 소개 음성 추가**: 간판 사진·주소/영업시간 줄 바로 아래(`대표 음식 3선` 위)에 `🔊 1분 가게 소개` 재생 카드(재생/일시정지 버튼·진행 바·재생 시간·접이식 대본)와 `gohyang/intro_gohyang.mp3`(44초) 추가. `namji/`·`dwitgogi/`·`ddugbaegi/` 는 그대로 두었습니다.
 
