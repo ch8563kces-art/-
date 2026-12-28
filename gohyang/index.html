@@ -161,6 +161,58 @@
   .fine{margin-top:.7rem;font-size:.85rem;font-weight:700;color:var(--ink-faint);line-height:1.6;word-break:keep-all;}
   .fine span{white-space:nowrap;}
 
+  /* ── 1.5 1분 가게 소개 (음성) ─────────────────────────── */
+  .intro{
+    margin-top:.2rem;padding:1.05rem .9rem .95rem;
+    background:linear-gradient(180deg,#FFFDF6 0%,#FBF0DA 100%);
+    border:1px solid var(--line);border-radius:24px;box-shadow:var(--shadow);
+  }
+  .intro-head{display:flex;align-items:center;gap:.5rem;}
+  .intro-head .bar{width:.32rem;height:1.2em;border-radius:4px;background:var(--ochre);flex:none;}
+  .intro-head h2{font-size:1.42rem;color:var(--ochre-deep);}
+  .intro-head h2 em{font-style:normal;color:var(--red);}
+  .voice-btn{
+    display:flex;align-items:center;justify-content:center;gap:.5em;width:100%;
+    margin-top:.7rem;min-height:58px;padding:.5em .8em;cursor:pointer;
+    appearance:none;border:2px solid var(--ink);border-radius:16px;
+    background:var(--ink);color:var(--ochre-bright);box-shadow:0 4px 0 #000;
+    font-family:"Jua",sans-serif;font-size:1.16rem;letter-spacing:-.01em;line-height:1.2;
+    word-break:keep-all;text-align:center;
+  }
+  .voice-btn:active{transform:translateY(2px);}
+  .voice-btn:focus-visible{outline:3px solid #D99A00;outline-offset:3px;}
+  .voice-btn .v-ico{flex:none;font-size:1.25em;line-height:1;}
+  .voice-btn .v-bar{display:none;align-items:flex-end;gap:2px;height:.95em;flex:none;}
+  .voice-btn .v-bar i{display:block;width:3px;height:35%;border-radius:2px;background:currentColor;}
+  .voice-btn.playing .v-bar{display:inline-flex;}
+  .voice-btn.playing .v-bar i{animation:vbar .8s ease-in-out infinite;}
+  .voice-btn.playing .v-bar i:nth-child(2){animation-delay:.15s;}
+  .voice-btn.playing .v-bar i:nth-child(3){animation-delay:.3s;}
+  @keyframes vbar{0%,100%{height:30%}50%{height:100%}}
+  .voice-btn[aria-pressed="true"]{
+    background:#fff;color:var(--ochre-deep);border-color:var(--ochre-deep);
+    box-shadow:0 0 0 3px rgba(201,122,43,.22),0 4px 0 rgba(70,45,5,.08);
+  }
+  .voice-track{width:100%;height:6px;border-radius:99px;background:#F1E2C2;overflow:hidden;margin-top:.4rem;}
+  .voice-track span{display:block;height:100%;width:0%;border-radius:99px;background:var(--ochre);transition:width .2s linear;}
+  .voice-note{
+    margin-top:.4rem;font-size:.88rem;font-weight:700;color:var(--ink-faint);
+    line-height:1.5;text-align:center;word-break:keep-all;
+  }
+  .voice-note.playing{color:var(--ochre-deep);}
+  .intro-script{margin-top:.65rem;border:1px solid var(--line);border-radius:14px;background:rgba(255,255,255,.85);}
+  .intro-script summary{
+    cursor:pointer;list-style:none;display:flex;align-items:center;justify-content:center;gap:.4em;
+    min-height:44px;padding:.5em .8em;font-size:.9rem;font-weight:800;color:var(--ochre-deep);
+    line-height:1.3;word-break:keep-all;
+  }
+  .intro-script summary::-webkit-details-marker{display:none;}
+  .intro-script summary .chev{font-family:sans-serif;font-size:.75em;line-height:1;transition:transform .2s;}
+  .intro-script[open] summary .chev{transform:rotate(180deg);}
+  .intro-script .script-body{padding:0 .85rem .8rem;}
+  .intro-script .script-body p{font-size:.9rem;font-weight:600;color:var(--ink-2);line-height:1.75;word-break:keep-all;}
+  .intro-script .script-body p + p{margin-top:.35rem;}
+
   /* ── 2. 대표 메뉴 + 전체 메뉴 ─────────────────────────── */
   .menu-group + .menu-group{margin-top:.85rem;padding-top:.8rem;border-top:1px dashed var(--line);}
   .menu-group h3{font-size:1.14rem;color:var(--ochre-deep);display:flex;align-items:center;gap:.4rem;flex-wrap:wrap;}
@@ -350,6 +402,10 @@
   html.lg .map-btns a{font-size:.76rem;}
   html.lg .dock a{font-size:.68rem;letter-spacing:-.02em;}
   html.lg .intro-head h2,html.lg .sec-head h2,html.lg .svc-banner h2{font-size:1.28rem;}
+  html.lg .voice-btn{font-size:1.02rem;}
+  html.lg .voice-note{font-size:.8rem;}
+  html.lg .intro-script summary{font-size:.82rem;}
+  html.lg .intro-script .script-body p{font-size:.82rem;}
   html.lg .svc-banner p{font-size:.8rem;}
   html.lg .go-gold{font-size:1rem;letter-spacing:-.02em;white-space:normal;}
   html.lg .go-share{font-size:.98rem;}
@@ -436,6 +492,34 @@
 </header>
 
 <main id="page">
+
+  <!-- ── 1.5 1분 가게 소개 (음성) ───────────────────────── -->
+  <section class="wrap" id="intro" aria-labelledby="introTitle">
+    <div class="intro">
+      <div class="intro-head">
+        <span class="bar" aria-hidden="true"></span>
+        <h2 id="introTitle">🔊 1분 <em>가게 소개</em></h2>
+      </div>
+      <button class="voice-btn" id="voiceBtn" type="button" aria-pressed="false" aria-label="원조 고향맛 뚝배기 1분 가게 소개 말로 듣기">
+        <span class="v-ico" id="voiceIco" aria-hidden="true">🔊</span>
+        <span id="voiceTxt">1분 가게 소개 듣기</span>
+        <span class="v-bar" aria-hidden="true"><i></i><i></i><i></i></span>
+      </button>
+      <div class="voice-track" aria-hidden="true"><span id="voiceFill"></span></div>
+      <p class="voice-note" id="voiceNote" aria-live="polite">버튼을 누르면 바로 들려요</p>
+      <audio id="introAudio" src="intro_gohyang.mp3" preload="metadata"></audio>
+      <details class="intro-script">
+        <summary><span>📝 소개 내용 글로 보기</span><span class="chev" aria-hidden="true">▼</span></summary>
+        <div class="script-body">
+          <p>안녕하세요, 원조 고향맛 뚝배기입니다. 대구 북구 칠곡중앙대로77길 6-11, 1층, 태전동에 있는 가게예요.</p>
+          <p>2019년부터 같은 자리에서 집밥 같은 뚝배기 한 상을 차려 왔습니다.</p>
+          <p>대표 음식은 세 가지예요. 보글보글 끓는 냄비째 나오는 우거지뼈찜, 매콤달콤한 오삼불고기, 따끈한 밥도둑 두부조림입니다.</p>
+          <p>오전 10시부터 오후 10시까지 문을 열고, 궁금한 점은 전화로 편하게 물어보세요. 010-3353-7774.</p>
+          <p>따뜻한 한 그릇, 고향의 맛으로 모시겠습니다. 원조 고향맛 뚝배기였습니다.</p>
+        </div>
+      </details>
+    </div>
+  </section>
 
   <!-- ── 2. 대표 음식 3선 (실사 사진) ───────────────────── -->
   <section class="wrap sec" id="foods" aria-labelledby="foodsTitle">
@@ -782,6 +866,68 @@
   lbClose.addEventListener('click', closeLb);
   lb.addEventListener('click', function(e){ if(e.target === lb) closeLb(); });
   document.addEventListener('keydown', function(e){ if(e.key === 'Escape' && lb.classList.contains('on')) closeLb(); });
+
+  /* 1분 가게 소개 말로 듣기 (intro_gohyang.mp3 · ko-KR-SunHiNeural) */
+  var voiceBtn = document.getElementById('voiceBtn');
+  var voiceIco = document.getElementById('voiceIco');
+  var voiceTxt = document.getElementById('voiceTxt');
+  var voiceNote = document.getElementById('voiceNote');
+  var voiceFill = document.getElementById('voiceFill');
+  var introAudio = document.getElementById('introAudio');
+  function pauseIntro(){ try { introAudio.pause(); } catch(e){} }
+  var vDur = 0, vFallback = 44, vFixTried = false;
+  function vClock(sec){
+    sec = Math.max(0, Math.floor(sec || 0));
+    return Math.floor(sec / 60) + ':' + (sec % 60 < 10 ? '0' : '') + (sec % 60);
+  }
+  /* 길이 헤더 없이 스트리밍될 때 duration이 Infinity로 오면 끝으로 한 번 보내 실제 길이를 읽게 함 */
+  function vFixDuration(){
+    if (vFixTried || introAudio.duration !== Infinity) return;
+    vFixTried = true;
+    try { introAudio.currentTime = 1e7; } catch(e){}
+  }
+  function vNote(){
+    vFixDuration();
+    var d = introAudio.duration;
+    if (isFinite(d) && d > 0) vDur = d;
+    var total = vDur || vFallback;
+    var playing = !introAudio.paused && !introAudio.ended;
+    var mid = introAudio.currentTime > 0 && !introAudio.ended;
+    var pct = Math.min(100, introAudio.currentTime / total * 100);
+    voiceFill.style.width = pct + '%';
+    if (playing || mid) {
+      voiceNote.textContent = (playing ? '재생 중 ' : '일시정지 ') + vClock(introAudio.currentTime) + ' / ' + vClock(Math.ceil(total));
+      voiceNote.classList.toggle('playing', playing);
+    } else {
+      voiceNote.classList.remove('playing');
+      voiceNote.textContent = '약 ' + Math.round(total) + '초 · 버튼을 누르면 바로 들려요';
+    }
+  }
+  function vPaint(){
+    var playing = !introAudio.paused && !introAudio.ended;
+    voiceBtn.setAttribute('aria-pressed', playing ? 'true' : 'false');
+    voiceBtn.classList.toggle('playing', playing);
+    voiceIco.textContent = playing ? '⏸' : '🔊';
+    voiceTxt.textContent = playing ? '재생 중 · 누르면 멈춤' : '1분 가게 소개 듣기';
+    vNote();
+  }
+  voiceBtn.addEventListener('click', function(){
+    if (introAudio.paused) {
+      var pr = introAudio.play();
+      if (pr && pr.catch) pr.catch(function(){
+        voiceNote.textContent = '음성을 불러오지 못했어요. 잠시 뒤 다시 눌러 주세요.';
+      });
+    } else {
+      introAudio.pause();
+    }
+  });
+  introAudio.addEventListener('loadedmetadata', vNote);
+  introAudio.addEventListener('durationchange', vNote);
+  introAudio.addEventListener('play', vPaint);
+  introAudio.addEventListener('pause', vPaint);
+  introAudio.addEventListener('ended', function(){ introAudio.currentTime = 0; vPaint(); });
+  introAudio.addEventListener('timeupdate', vNote);
+  vPaint();
 
   /* 카톡·SNS 가게 공유 (navigator.share → 실패/차단 시 주소 복사 안내) */
   var shareBtn = document.getElementById('shareBtn');

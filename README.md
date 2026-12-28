@@ -38,6 +38,7 @@ web_qr_pages/
 │   ├── index.html             # <title> 원조 고향맛 뚝배기 — 대구 태전동
 │   ├── og_gohyang.jpg         # 1200×630 대표 실사 사진 (우거지뼈찜 사진 크롭)
 │   ├── food_urgeoji.jpg / food_osam.jpg / food_dubu.jpg   # 대표 음식 3선 실사 사진
+│   ├── intro_gohyang.mp3      # 1분 가게 소개 음성 (ko-KR-SunHiNeural, 44초, 80kbps, -14 LUFS)
 │   └── (간판·외관·홀·메뉴판 실사 사진 · calligraphy_on.png · seal.png)
 ├── apply_base.sh              # (참고) 플레이스홀더 https://__PAGES_BASE__/ 일괄 치환 스크립트
 ├── .nojekyll                  # GitHub Pages에서 Jekyll 처리 건너뛰기
@@ -81,6 +82,8 @@ grep -rn 'https://__PAGES_BASE__/' web_qr_pages --include='*.html' || echo "남�
 > 예전 카톡 미리보기가 남아 있으면 [Kakao 공유 디버거](https://developers.kakao.com/tool/debugger/sharing)에 주소를 넣어 캐시를 다시 읽게 하거나 주소 끝에 `?v=2` 를 붙여 새로 공유해 보세요.
 
 ## 이번에 바꾼 것 / 점검한 것
+
+- **2026-12-28 원조 고향맛 뚝배기 1분 가게 소개 음성 추가**: 간판 사진·주소/영업시간 줄 바로 아래(`대표 음식 3선` 위)에 `🔊 1분 가게 소개` 재생 카드(재생/일시정지 버튼·진행 바·재생 시간·접이식 대본)와 `gohyang/intro_gohyang.mp3`(44초) 추가. `namji/`·`dwitgogi/`·`ddugbaegi/` 는 그대로 두었습니다.
 
 - **OG·트위터 카드 태그 추가**: `og:title`, `og:description`, `og:image`(1200×630, `og:image:width/height`), `og:url`, `og:type`, `og:site_name`, `og:locale`, `twitter:card=summary_large_image` 등. `<title>`·`<link rel="canonical">` 도 새 주소 기준으로 정리.
 - **대표 사진 2장 직접 생성 (실사만 사용, AI 이미지 없음)**
