@@ -1,9 +1,9 @@
-# 대구 관음동 시범 가게 2곳 — 독립 웹(QR 안내) 페이지
+# 대구 시범 가게 3곳 — 독립 웹(QR 안내) 페이지
 
 카톡·SNS에 링크를 붙여도 **`Pickle`** 대신 **가게 이름 + 대표 실사 사진 + 한 줄 설명**이 뜨도록 만든
 정적(GitHub Pages) 웹 페이지 폴더입니다. 별도 서버·프로그램 없이 HTML/이미지/음성 파일만으로 동작합니다.
 
-## ✅ 배포 현황 (2026-12-26 배포 완료)
+## ✅ 배포 현황 (2026-12-26 1·2호 배포 · 2026-12-28 3호 배포)
 
 | 항목 | 값 |
 |---|---|
@@ -12,6 +12,7 @@
 | 허브 | https://ch8563kces-art.github.io/-/ |
 | 남지향어횟집 | https://ch8563kces-art.github.io/-/namji/ |
 | 여기가 참 뒷고기 | https://ch8563kces-art.github.io/-/dwitgogi/ |
+| 원조 고향맛 뚝배기 (3호 · 태전동) | https://ch8563kces-art.github.io/-/gohyang/ |
 
 - GitHub Pages: **`gh-pages` 브랜치 `/ (root)`** 에서 배포 중(같은 내용이 `main` 에도 있음), `.nojekyll` 포함.
   연결된 GitHub 토큰이 Pages API 활성화(`POST .../pages`)는 403 으로 거부해, `gh-pages` 브랜치를 올리는 방식으로 자동 활성화했습니다.
@@ -33,6 +34,11 @@ web_qr_pages/
 │   ├── index.html             # <title> 여기가 참 뒷고기 — 대구 관음동
 │   ├── og_dwitgogi.jpg        # 1200×630 대표 실사 사진 (sign.jpg 노란 간판에서 만든 것)
 │   └── (실사 사진 · intro.mp3 · hangyeol.png · seal.png)
+├── gohyang/                   # 3호 원조 고향맛 뚝배기 — 대구 북구 칠곡중앙대로77길 6-11, 1층 · 010-3353-7774
+│   ├── index.html             # <title> 원조 고향맛 뚝배기 — 대구 태전동
+│   ├── og_gohyang.jpg         # 1200×630 대표 실사 사진 (우거지뼈찜 사진 크롭)
+│   ├── food_urgeoji.jpg / food_osam.jpg / food_dubu.jpg   # 대표 음식 3선 실사 사진
+│   └── (간판·외관·홀·메뉴판 실사 사진 · calligraphy_on.png · seal.png)
 ├── apply_base.sh              # (참고) 플레이스홀더 https://__PAGES_BASE__/ 일괄 치환 스크립트
 ├── .nojekyll                  # GitHub Pages에서 Jekyll 처리 건너뛰기
 └── README.md
@@ -42,9 +48,10 @@ web_qr_pages/
 
 | 페이지 | `<title>` | `og:title` | `og:description` | `og:image` |
 |---|---|---|---|---|
-| 허브 | 대구 관음동 동네 맛집 안내 | 대구 관음동 동네 맛집 안내 | 관음동 문화의 거리 앞 시범 가게 2곳 — 여기가 참 뒷고기 · 남지향어횟집 | `namji/street_photo.jpg` (1400×788 실사) |
+| 허브 | 대구 동네 맛집 안내 — 관음동 · 태전동 | 대구 동네 맛집 안내 — 관음동 · 태전동 | 관음동·태전동 시범 가게 3곳 — 여기가 참 뒷고기 · 남지향어횟집 · 원조 고향맛 뚝배기 | `namji/street_photo.jpg` (1400×788 실사) |
 | 남지 | 남지향어횟집 — 대구 관음동 문화의 거리 | 남지향어횟집 (대구 관음동) | 향어회·얼큰한 메기매운탕 전문 · 대구 북구 관음동로 39 · 053-326-3700 | `namji/og_namji.jpg` (1200×630 실사) |
 | 뒷고기 | 여기가 참 뒷고기 — 대구 관음동 | 여기가 참 뒷고기 (대구 관음동) | 대구 북구 관음동로 73 · 1분 소개, 메뉴, 10초 설문과 리뷰 | `dwitgogi/og_dwitgogi.jpg` (1200×630 실사) |
+| 뚝배기 | 원조 고향맛 뚝배기 — 대구 태전동 | 원조 고향맛 뚝배기 \| 대구 태전동 | 우거지뼈찜·오삼불고기·두부조림, 2019년부터 한자리 지킨 집밥 같은 뚝배기 한 상 · 대구 북구 칠곡중앙대로77길 6-11, 1층 · 010-3353-7774 · 오전 10시~오후 10시 | `gohyang/og_gohyang.jpg` (1200×630 실사) |
 
 (`og:image` 는 모두 `https://ch8563kces-art.github.io/-/...` 절대 주소로 들어가 있습니다.)
 
