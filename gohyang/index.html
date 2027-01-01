@@ -51,6 +51,10 @@
     --red-soft:#FBEAE4;
     --white:#ffffff;
     --shadow:0 8px 22px rgba(84,52,13,.09);
+    --teal:#0E7C6E;
+    --teal-deep:#0A5C51;
+    --teal-soft:#E3F3EF;
+    --teal-line:#9FD2C8;
   }
   *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
   html{font-size:18px;-webkit-text-size-adjust:100%;scroll-behavior:smooth;}
@@ -283,6 +287,100 @@
   .stampbtn.reset{background:var(--red);border-color:var(--red-deep);color:#fff;box-shadow:0 4px 0 #6d1f15;}
   .stamp-note{margin-top:.7rem;font-size:.8rem;font-weight:700;color:var(--ink-faint);line-height:1.55;text-align:center;word-break:keep-all;}
 
+  /* ── 이중 도장판: 탭 · 골목 통합(상인회 시연) ── */
+  .tabs.stamp-tabs .tab{font-size:1.02rem;padding:.3em .25em;line-height:1.15;}
+  .tabs.stamp-tabs .tab[aria-selected="true"]{background:#3A2A1E;border-color:#241811;color:#FFE9C4;}
+  .tabs.stamp-tabs .tab.alley-tab[aria-selected="true"]{background:var(--teal-deep);border-color:var(--teal-deep);color:#F2FFFB;}
+
+  .alley-badge{
+    display:flex;align-items:flex-start;gap:.35rem;background:var(--teal-soft);border:1.5px dashed var(--teal-line);
+    border-radius:14px;padding:.55rem .7rem;margin-bottom:.7rem;font-size:.82rem;font-weight:800;color:var(--teal-deep);line-height:1.45;word-break:keep-all;
+  }
+  .alley-badge .ab-ico{flex:none;font-size:1rem;line-height:1.3;}
+  .alley-hero{background:linear-gradient(180deg,#F6FFFC 0%,#DFF3EE 100%);border-color:var(--teal-line);}
+  .alley-hero .stamp-kicker{color:var(--teal-deep);}
+  .alley-hero .stamp-benefit span{color:var(--teal-deep);}
+  .alley-hero .stamp-meter b{color:var(--teal-deep);}
+
+  .shops{margin-top:.8rem;background:#fff;border:1px solid var(--teal-line);border-radius:20px;padding:.75rem .7rem .7rem;box-shadow:var(--shadow);}
+  .shops-h{font-family:"Jua",sans-serif;font-size:1.02rem;color:var(--teal-deep);line-height:1.3;text-align:center;word-break:keep-all;}
+  .shops-h small{display:block;margin-top:.1rem;font-family:"Pretendard",sans-serif;font-size:.76rem;font-weight:700;color:var(--ink-faint);}
+  .shop-grid{margin-top:.55rem;display:grid;grid-template-columns:1fr 1fr;gap:.5rem;}
+  .shopbtn{
+    position:relative;appearance:none;cursor:pointer;min-height:54px;padding:.45em .4em;border-radius:14px;
+    border:1.5px solid var(--teal-line);background:#F7FCFA;color:var(--teal-deep);
+    font-family:"Jua",sans-serif;font-size:.98rem;line-height:1.2;word-break:keep-all;display:flex;align-items:center;justify-content:center;gap:.3em;text-align:center;
+    box-shadow:0 3px 0 rgba(14,124,110,.18);
+  }
+  .shopbtn:active{transform:translateY(2px);box-shadow:0 1px 0 rgba(14,124,110,.18);}
+  .shopbtn.wide{grid-column:1 / -1;}
+  .shopbtn .scount{display:none;position:absolute;top:-.5rem;right:-.3rem;min-width:1.55em;height:1.55em;padding:0 .28em;border-radius:99px;border:2px solid #fff;background:var(--teal);color:#fff;font-family:"Pretendard",sans-serif;font-size:.72rem;font-weight:900;line-height:1.35em;text-align:center;box-shadow:0 2px 5px rgba(10,92,81,.3);}
+  .shopbtn .scount.on{display:inline-block;}
+
+  .aboard{margin-top:.8rem;border-color:var(--teal-line);}
+  .aboard .scell{border-color:#B9DBD5;}
+  .aboard .scell.done{border:2px solid var(--teal);background:var(--teal-soft);color:var(--teal-deep);}
+  .aboard .scell .cseal{background:var(--teal);}
+  .aboard .scell .done-num{background:var(--teal-deep);color:#F2FFFB;}
+
+  .alley-open{margin-top:.85rem;background:var(--teal-soft);border:2px solid var(--teal);border-radius:18px;padding:.75rem .8rem;text-align:center;color:var(--teal-deep);font-weight:800;font-size:1rem;line-height:1.45;word-break:keep-all;}
+  .alley-open b{display:inline-block;background:var(--teal);color:#fff;border-radius:10px;padding:.1em .55em;font-family:"Jua",sans-serif;font-weight:400;font-size:1.22rem;margin:0 .1em;}
+  .alley-open small{display:block;margin-top:.2rem;font-size:.82rem;font-weight:700;color:var(--ink-soft);}
+
+  .alley-note{margin-top:.6rem;font-size:.82rem;font-weight:800;color:var(--teal-deep);line-height:1.5;text-align:center;word-break:keep-all;}
+  .alley-reset{
+    margin-top:.55rem;width:100%;min-height:48px;appearance:none;cursor:pointer;border:1.5px solid var(--teal-line);border-radius:14px;
+    background:#fff;color:var(--teal-deep);font-weight:800;font-size:.9rem;line-height:1.2;word-break:keep-all;
+  }
+  .alley-reset:active{transform:translateY(2px);}
+  .alley-note2{margin-top:.6rem;font-size:.8rem;font-weight:700;color:var(--ink-faint);line-height:1.55;text-align:center;word-break:keep-all;}
+
+  .card-h small{font-family:"Pretendard",sans-serif;font-size:.68rem;font-weight:800;color:var(--teal-deep);background:var(--teal-soft);border-radius:8px;padding:.1em .45em;letter-spacing:0;line-height:1.4;white-space:nowrap;}
+  .prize-lead{font-size:.9rem;font-weight:700;color:var(--ink-soft);line-height:1.55;word-break:keep-all;}
+  .prize-lead b{color:var(--ochre-deep);}
+  .prize-lead .demo-tag{display:inline-block;font-size:.74rem;font-weight:800;color:var(--teal-deep);background:var(--teal-soft);border-radius:8px;padding:.05em .45em;margin-right:.25em;vertical-align:.05em;}
+  .prize-gate{margin-top:.55rem;background:#FBF6EA;border:1px dashed #DDBB84;border-radius:12px;padding:.45rem .6rem;font-size:.84rem;font-weight:800;color:var(--ochre-deep);line-height:1.4;word-break:keep-all;text-align:center;}
+  .prize-gate.open{background:var(--teal-soft);border:1.5px solid var(--teal);color:var(--teal-deep);}
+  .prize-form{margin-top:.7rem;display:grid;gap:.65rem;}
+  .field{display:block;}
+  .field .flabel{display:block;font-size:.88rem;font-weight:800;color:var(--ink);margin-bottom:.22rem;line-height:1.35;word-break:keep-all;}
+  .field .flabel small{font-size:.78rem;font-weight:700;color:var(--ink-faint);}
+  .field input[type="text"], .field input[type="tel"]{
+    width:100%;min-height:52px;border:1.5px solid #DDBB84;border-radius:14px;background:#fff;padding:.35em .7em;
+    font:inherit;font-size:1rem;font-weight:700;color:var(--ink);
+  }
+  .field input:focus{outline:none;border-color:var(--teal);box-shadow:0 0 0 3px rgba(14,124,110,.16);}
+  .consent{display:flex;align-items:flex-start;gap:.5rem;min-height:48px;padding:.5rem .6rem;border:1.5px solid var(--line);border-radius:14px;background:var(--ochre-mist);font-size:.85rem;font-weight:800;color:var(--ink);line-height:1.45;word-break:keep-all;cursor:pointer;}
+  .consent input{flex:none;width:22px;height:22px;margin:.05rem 0 0;accent-color:var(--teal);}
+  .consent small{display:block;font-size:.78rem;font-weight:700;color:var(--ink-faint);}
+  .prize-privacy{font-size:.78rem;font-weight:700;color:var(--ink-faint);line-height:1.5;word-break:keep-all;}
+  .prize-err{min-height:1.2em;font-size:.85rem;font-weight:800;color:var(--red-deep);line-height:1.4;word-break:keep-all;}
+  .prize-btn{
+    width:100%;min-height:56px;appearance:none;cursor:pointer;border:2px solid var(--teal-deep);border-radius:16px;background:var(--teal);
+    color:#fff;font-family:"Jua",sans-serif;font-size:1.08rem;line-height:1.25;box-shadow:0 4px 0 #073f38;word-break:keep-all;padding:.45em .5em;
+  }
+  .prize-btn:active{transform:translateY(2px);}
+  .prize-btn:disabled{background:#DCD3C4;border-color:#C4B8A4;color:#7B6E5C;box-shadow:0 4px 0 #B9AC97;cursor:not-allowed;}
+
+  .ticket{margin-top:.8rem;border:2px solid var(--teal);border-radius:18px;background:#F4FFFC;padding:.8rem .8rem .7rem;text-align:center;position:relative;}
+  .ticket::before{content:"";position:absolute;inset:.3rem;border:1.5px dashed var(--teal-line);border-radius:13px;pointer-events:none;}
+  .ticket-top{display:flex;align-items:baseline;justify-content:center;gap:.4rem;font-size:.84rem;font-weight:800;color:var(--teal-deep);}
+  .ticket-no{font-family:"Jua",sans-serif;font-size:1.5rem;color:var(--ink);line-height:1;}
+  .ticket-line{margin-top:.2rem;font-family:"Jua",sans-serif;font-size:1.55rem;color:var(--ink);line-height:1.25;word-break:keep-all;}
+  .ticket-slash{color:var(--teal);margin:0 .3em;}
+  .ticket-note{margin-top:.3rem;font-size:.78rem;font-weight:700;color:var(--ink-faint);line-height:1.45;word-break:keep-all;}
+  .prize-fine{margin-top:.75rem;background:#FFF7E8;border:1px solid var(--line);border-radius:12px;padding:.5rem .65rem;font-size:.8rem;font-weight:800;color:var(--ochre-deep);line-height:1.5;text-align:center;word-break:keep-all;}
+
+  .report-sub{font-size:.86rem;font-weight:700;color:var(--ink-soft);line-height:1.5;word-break:keep-all;}
+  .report-sub b{color:var(--ochre-deep);}
+  .report-sub .demo-tag{display:inline-block;font-size:.74rem;font-weight:800;color:var(--teal-deep);background:var(--teal-soft);border-radius:8px;padding:.05em .45em;margin-right:.3em;vertical-align:.05em;}
+  .report-rows{list-style:none;margin:.6rem 0 0;padding:0;border:1.5px solid var(--line);border-radius:14px;overflow:hidden;}
+  .report-rows li{display:flex;align-items:center;justify-content:space-between;gap:.5rem;padding:.5rem .7rem;font-size:.9rem;font-weight:800;color:var(--ink);border-top:1px dashed var(--line);line-height:1.35;}
+  .report-rows li:first-child{border-top:0;}
+  .report-rows li .rn{min-width:0;word-break:keep-all;}
+  .report-rows li .rv{flex:none;color:var(--ink-faint);font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap;}
+  .report-rows li .rv small{font-size:.72rem;font-weight:700;margin-left:.15em;color:var(--teal-deep);}
+
   /* ── 토스트 ── */
   .toast{
     position:fixed;left:50%;bottom:calc(1.5rem + env(safe-area-inset-bottom));transform:translate(-50%,12px);
@@ -359,9 +457,9 @@
           <span class="txt"><b>10초 설문·리뷰</b><small>설문 · 네이버·구글 후기</small></span>
           <span class="chev" aria-hidden="true">›</span>
         </button>
-        <button type="button" class="bigbtn stamp" data-go="stamp" aria-label="10칸 도장판 — 단골 도장, 사장님 서비스 제공 시범 운영">
+        <button type="button" class="bigbtn stamp" data-go="stamp" aria-label="이중 도장판 — 가게 단골 10칸과 상인회 시연용 골목 통합 10칸">
           <span class="ico" aria-hidden="true">🎟️</span>
-          <span class="txt"><b>10칸 도장판</b><small>단골 도장 · 사장님 서비스 제공 (시범 운영)</small></span>
+          <span class="txt"><b>이중 도장판</b><small>가게 단골 · 골목 통합 (시연용)</small></span>
           <span class="chev" aria-hidden="true">›</span>
         </button>
       </div>
@@ -619,29 +717,106 @@
     </div>
   </section>
 
-  <!-- ══════════ 3. 10칸 도장판 ══════════ -->
-  <section class="view" id="view-stamp" hidden aria-label="10칸 도장판">
+  <!-- ══════════ 3. 이중 도장판 (탭 1 가게 단골 10칸 · 탭 2 골목 통합 10칸 상인회 시연) ══════════ -->
+  <section class="view" id="view-stamp" hidden aria-label="이중 도장판">
     <div class="topbar">
       <div class="topbar-in">
         <button type="button" class="backbtn" data-back aria-label="뒤로 가기">‹ 뒤로</button>
-        <h2>🎟️ 10칸 도장판</h2>
+        <h2>🎟️ 이중 도장판</h2>
         <span class="backbtn back-ghost" aria-hidden="true">‹ 뒤로</span>
       </div>
     </div>
     <div class="wrap view-body">
-      <div class="stamp-hero">
-        <p class="stamp-kicker">원조 고향맛 뚝배기 · 단골 10칸 도장판</p>
-        <h3 class="stamp-benefit">사장님 서비스 제공 <span>(시범 운영)</span></h3>
-        <p class="stamp-meter"><b id="stampCount">0</b> / 10칸 <span class="left" id="stampLeft">10칸을 모으면 완성!</span></p>
+      <div class="tabs stamp-tabs" role="tablist" aria-label="이중 도장판 — 가게 단골과 골목 통합">
+        <button type="button" class="tab" id="tabStampShop" role="tab" aria-selected="true" aria-controls="panelStampShop">가게 단골 10칸</button>
+        <button type="button" class="tab alley-tab" id="tabStampAlley" role="tab" aria-selected="false" aria-controls="panelStampAlley">골목 통합 10칸 (상인회)</button>
       </div>
 
-      <div class="board" id="board" role="list" aria-label="10칸 도장판"></div>
+      <!-- 탭 1: 가게 단골 10칸 (기존 그대로) -->
+      <div class="panel" id="panelStampShop" role="tabpanel" aria-labelledby="tabStampShop">
+        <div class="stamp-hero">
+          <p class="stamp-kicker">원조 고향맛 뚝배기 · 단골 10칸 도장판</p>
+          <h3 class="stamp-benefit">사장님 서비스 제공 <span>(시범 운영)</span></h3>
+          <p class="stamp-meter"><b id="stampCount">0</b> / 10칸 <span class="left" id="stampLeft">10칸을 모으면 완성!</span></p>
+        </div>
 
-      <div class="done-banner" id="doneBanner" hidden>🎉 10칸 완성! <b>[사용 완료]</b><small>사장님께 이 화면을 보여 주세요.</small></div>
+        <div class="board" id="board" role="list" aria-label="10칸 도장판"></div>
 
-      <button type="button" class="stampbtn" id="stampBtn"><span id="stampBtnTxt">🎟️ 도장 받기</span><small>사장님 번호 입력</small></button>
+        <div class="done-banner" id="doneBanner" hidden>🎉 10칸 완성! <b>[사용 완료]</b><small>사장님께 이 화면을 보여 주세요.</small></div>
 
-      <p class="stamp-note">※ 시연용 도장판입니다. 도장은 이 폰(브라우저)에만 저장되고, 정식 혜택 협의 전까지 시범 운영됩니다.</p>
+        <button type="button" class="stampbtn" id="stampBtn"><span id="stampBtnTxt">🎟️ 도장 받기</span><small>사장님 번호 입력</small></button>
+
+        <p class="stamp-note">※ 시연용 도장판입니다. 도장은 이 폰(브라우저)에만 저장되고, 정식 혜택 협의 전까지 시범 운영됩니다.</p>
+      </div>
+
+      <!-- 탭 2: 골목 통합 10칸 (상인회 시연용 견본) -->
+      <div class="panel" id="panelStampAlley" role="tabpanel" aria-labelledby="tabStampAlley" hidden>
+        <p class="alley-badge"><span class="ab-ico" aria-hidden="true">🧪</span><span>시연용 견본 · 실제 다점포 운영 시 공용 서버 장부로 연동됩니다</span></p>
+
+        <div class="stamp-hero alley-hero">
+          <p class="stamp-kicker">관음·태전 골목 통합 10칸 도장판</p>
+          <h3 class="stamp-benefit">골목 10칸 모으면 <span>상인회 경품 응모!</span></h3>
+          <p class="stamp-meter"><b id="alleyCount">0</b> / 10칸 <span class="left" id="alleyLeft">10칸을 모으면 완성!</span></p>
+        </div>
+
+        <div class="shops">
+          <p class="shops-h">예시 가게를 누르면 시연 도장이 1칸씩 찍혀요<small>* 예시 가게 — 실제 가맹·제휴 아님 (시연용)</small></p>
+          <div class="shop-grid" id="shopGrid">
+            <button type="button" class="shopbtn" data-shop="gohyang"><span>원조 고향맛 뚝배기</span><span class="scount" data-cnt="gohyang">0</span></button>
+            <button type="button" class="shopbtn" data-shop="dreamdang"><span>드림당</span><span class="scount" data-cnt="dreamdang">0</span></button>
+            <button type="button" class="shopbtn" data-shop="jeonggomtang"><span>정곰탕</span><span class="scount" data-cnt="jeonggomtang">0</span></button>
+            <button type="button" class="shopbtn" data-shop="geongang"><span>건강보리밥</span><span class="scount" data-cnt="geongang">0</span></button>
+            <button type="button" class="shopbtn wide" data-shop="monster"><span>몬스터커피</span><span class="scount" data-cnt="monster">0</span></button>
+          </div>
+        </div>
+
+        <div class="board aboard" id="alleyBoard" role="list" aria-label="골목 통합 10칸 도장판 (시연용)"></div>
+
+        <div class="alley-open" id="alleyOpen" hidden>🎁 <b>상인회 경품 응모 열림!</b><small>골목 10칸을 다 모았어요. 아래 경품 응모 미리보기에서 번호표를 받아 보세요.</small></div>
+
+        <p class="alley-note" id="alleyLast">아직 찍은 시연 도장이 없어요</p>
+        <button type="button" class="alley-reset" id="alleyReset">↺ 시연 도장 초기화</button>
+
+        <!-- 경품 응모 미리보기 카드 (시연용 · 저장·전송 없음) -->
+        <section class="card prize-card" aria-labelledby="prizeTitle">
+          <h3 class="card-h" id="prizeTitle">🎁 경품 응모 미리보기</h3>
+          <p class="prize-lead"><span class="demo-tag">시연용</span>골목 10칸을 모으면 적는 응모 카드입니다. <b>성함(별명) · 전화번호 · 동의 1칸</b>만 받고, <b>주소는 받지 않습니다.</b></p>
+          <p class="prize-gate" id="prizeGate">🔒 지금 0 / 10칸 · 10칸을 다 모으면 경품 응모가 열립니다.</p>
+          <form class="prize-form" id="prizeForm" novalidate autocomplete="off">
+            <label class="field"><span class="flabel">① 성함 또는 별명</span>
+              <input type="text" id="prizeName" name="prizeName" maxlength="20" placeholder="예: 김민수 (별명도 괜찮아요)" autocomplete="off">
+            </label>
+            <label class="field"><span class="flabel">② 전화번호 <small>· 번호표에는 뒤 4자리만 표시</small></span>
+              <input type="tel" id="prizePhone" name="prizePhone" inputmode="numeric" maxlength="13" placeholder="예: 010-1234-5678" autocomplete="off">
+            </label>
+            <label class="consent"><input type="checkbox" id="prizeConsent"><span>③ 개인정보 수집·이용에 동의합니다 <small>(성함·전화번호를 경품 전달에만 사용 · 전달 후 즉시 삭제)</small></span></label>
+            <p class="prize-privacy">주소는 받지 않습니다. 입력한 내용은 이 화면의 번호표 미리보기에만 쓰이고 어디에도 저장·전송되지 않습니다.</p>
+            <p class="prize-err" id="prizeErr" role="alert" aria-live="assertive"></p>
+            <button type="submit" class="prize-btn" id="prizeSubmit" disabled>🔒 번호표 미리보기 받기 (10칸을 모으면 열림)</button>
+          </form>
+
+          <div class="ticket" id="prizeTicket" hidden aria-live="polite">
+            <div class="ticket-top"><span class="ticket-label">경품 응모 번호표</span><span class="ticket-no" id="ticketNo">1번</span></div>
+            <p class="ticket-line"><span id="ticketName">김○수</span><span class="ticket-slash">/</span><span id="ticketPhone">3466</span></p>
+            <p class="ticket-note">가린 번호표 예시 (이름 가운데 · 전화번호 뒤 4자리만 표시)</p>
+          </div>
+
+          <p class="prize-fine">※ 경품 전달 후 즉시 삭제 원칙 · 시연용이라 실제 저장·전송되지 않습니다</p>
+        </section>
+
+        <!-- 상인회 월간 보고서 요약 미리보기 (시연용 · 빈칸 서식) -->
+        <section class="card report-card" aria-labelledby="reportTitle">
+          <h3 class="card-h" id="reportTitle">📄 상인회 월간 보고서 요약</h3>
+          <p class="report-sub"><span class="demo-tag">시연용 · 빈칸 서식</span><b>매달 1~3일</b> 상인회에 드리는 A4 요약 미리보기입니다.</p>
+          <ul class="report-rows">
+            <li><span class="rn">QR 스캔</span><span class="rv">— 건 <small>집계 예정</small></span></li>
+            <li><span class="rn">설문 응답</span><span class="rv">— 건 <small>집계 예정</small></span></li>
+            <li><span class="rn">도장 적립</span><span class="rv">— 칸 <small>집계 예정</small></span></li>
+            <li><span class="rn">교차 방문 (가게 간 이동)</span><span class="rv">— 건 <small>집계 예정</small></span></li>
+          </ul>
+          <p class="fine">정식 운영 때는 가게별 QR 스캔 · 설문 · 도장 · 교차 방문을 공용 서버 장부에서 자동 집계해 이 서식으로 채워 드립니다.</p>
+        </section>
+      </div>
     </div>
   </section>
 
@@ -693,7 +868,10 @@
     var v = VIEW_IDS[s.v] ? s.v : 'home';
     var o = { v: v };
     if (v === 'survey') o.tab = (s.tab === 'review') ? 'review' : 'form';
-    if (v === 'stamp') o.sheet = (s.sheet === 'pin') ? 'pin' : '';
+    if (v === 'stamp') {
+      o.tab = (s.tab === 'alley') ? 'alley' : 'shop';
+      o.sheet = (s.sheet === 'pin') ? 'pin' : '';
+    }
     if (s.root) o.root = 1;
     if (s.guard) o.guard = 1;
     return o;
@@ -701,7 +879,7 @@
   function hashOf(s){
     if (s.v === 'story') return '#story';
     if (s.v === 'survey') return (s.tab === 'review') ? '#survey-review' : '#survey';
-    if (s.v === 'stamp') return '#stamp';
+    if (s.v === 'stamp') return (s.tab === 'alley') ? '#stamp-alley' : '#stamp';
     return '#home';
   }
   function parseHash(h){
@@ -709,12 +887,13 @@
     if (h === 'story') return { v:'story' };
     if (h === 'survey') return { v:'survey', tab:'form' };
     if (h === 'survey-review') return { v:'survey', tab:'review' };
-    if (h === 'stamp') return { v:'stamp', sheet:'' };
+    if (h === 'stamp') return { v:'stamp', tab:'shop', sheet:'' };
+    if (h === 'stamp-alley') return { v:'stamp', tab:'alley', sheet:'' };
     return { v:'home' };
   }
 
   var cur = norm(parseHash(location.hash));
-  var prevView = null;
+  var prevView = null, prevKey = null;
 
   function render(s, opts){
     opts = opts || {};
@@ -726,15 +905,20 @@
     document.body.setAttribute('data-view', v);
 
     if (v === 'survey') renderSurveyTab(s.tab || 'form');
-    if (v === 'stamp') renderStamp();
-    syncSheet(v === 'stamp' && s.sheet === 'pin');
+    if (v === 'stamp') {
+      renderStampTab(s.tab || 'shop');
+      renderStamp();
+      renderAlley(false);
+    }
+    syncSheet(v === 'stamp' && (s.tab || 'shop') === 'shop' && s.sheet === 'pin');
 
     var changedView = (prevView !== v);
     prevView = v;
-    if (opts.scroll !== false && changedView !== false) {
-      if (changedView || v === 'survey') {
-        try { window.scrollTo(0, 0); } catch(e){}
-      }
+    var key = v + ':' + (s.tab || '');
+    var changedTab = (prevKey !== null && prevKey !== key);
+    prevKey = key;
+    if (opts.scroll !== false && (changedView || changedTab)) {
+      try { window.scrollTo(0, 0); } catch(e){}
     }
     if (changedView && v !== 'home' && !opts.noFocus) {
       var h = $(VIEW_IDS[v]).querySelector('.topbar h2');
@@ -799,7 +983,7 @@
       var v = b.getAttribute('data-go');
       if (v === 'story') pushState({ v:'story' });
       else if (v === 'survey') pushState({ v:'survey', tab:'form' });
-      else if (v === 'stamp') pushState({ v:'stamp', sheet:'' });
+      else if (v === 'stamp') pushState({ v:'stamp', tab:'shop', sheet:'' });
     });
   });
   Array.prototype.forEach.call(document.querySelectorAll('[data-back]'), function(b){
@@ -830,6 +1014,27 @@
   });
   on(tabReview, 'click', function(){
     if (cur.v === 'survey' && cur.tab !== 'review') pushState({ v:'survey', tab:'review' });
+  });
+
+  /* ═══════════════════════════════════════════════════════════
+     2-B. 이중 도장판 탭 (가게 단골 10칸 ↔ 골목 통합 10칸 상인회)
+          — 탭도 history에 쌓여 뒤로 가기로 직전 탭 복귀
+     ═══════════════════════════════════════════════════════════ */
+  var tabStampShop = $('tabStampShop'), tabStampAlley = $('tabStampAlley');
+  var panelStampShop = $('panelStampShop'), panelStampAlley = $('panelStampAlley');
+
+  function renderStampTab(tab){
+    var isAlley = (tab === 'alley');
+    if (tabStampShop) tabStampShop.setAttribute('aria-selected', isAlley ? 'false' : 'true');
+    if (tabStampAlley) tabStampAlley.setAttribute('aria-selected', isAlley ? 'true' : 'false');
+    if (panelStampShop) panelStampShop.hidden = isAlley;
+    if (panelStampAlley) panelStampAlley.hidden = !isAlley;
+  }
+  on(tabStampShop, 'click', function(){
+    if (cur.v === 'stamp' && cur.tab !== 'shop' && cur.sheet !== 'pin') pushState({ v:'stamp', tab:'shop' });
+  });
+  on(tabStampAlley, 'click', function(){
+    if (cur.v === 'stamp' && cur.tab !== 'alley' && cur.sheet !== 'pin') pushState({ v:'stamp', tab:'alley' });
   });
 
   /* ═══════════════════════════════════════════════════════════
@@ -1004,7 +1209,7 @@
     }
   }
   function openSheet(){
-    if (cur.v === 'stamp' && cur.sheet !== 'pin') pushState({ v:'stamp', sheet:'pin' }, { scroll:false });
+    if (cur.v === 'stamp' && cur.tab === 'shop' && cur.sheet !== 'pin') pushState({ v:'stamp', tab:'shop', sheet:'pin' }, { scroll:false });
   }
   function closeSheet(){
     if (cur.v === 'stamp' && cur.sheet === 'pin') goBack();
@@ -1093,6 +1298,176 @@
     }
     clearPins();
     goBack();
+  });
+
+  /* ═══════════════════════════════════════════════════════════
+     4-B. 골목 통합 10칸 도장판 (상인회 시연용 견본)
+          - 실제 손님 도장판과 별도 localStorage 키 사용
+          - 예시 가게 5곳을 누르면 시연 도장(청록 印)이 1칸씩
+          - 10/10 달성 시 "상인회 경품 응모 열림!" + 번호표 미리보기
+          - 성함·전화번호는 저장·전송하지 않고 화면에만 가려서 표시
+     ═══════════════════════════════════════════════════════════ */
+  var ALLEY_KEY = 'gohyang.alley.stamp.v1';
+  var ALLEY_TOTAL = 10;
+  var ALLEY_SHOPS = [
+    { id:'gohyang', name:'원조 고향맛 뚝배기' },
+    { id:'dreamdang', name:'드림당' },
+    { id:'jeonggomtang', name:'정곰탕' },
+    { id:'geongang', name:'건강보리밥' },
+    { id:'monster', name:'몬스터커피' }
+  ];
+  function shopName(id){
+    for (var i = 0; i < ALLEY_SHOPS.length; i++) if (ALLEY_SHOPS[i].id === id) return ALLEY_SHOPS[i].name;
+    return '';
+  }
+  function loadAlley(){
+    try {
+      var raw = localStorage.getItem(ALLEY_KEY);
+      if (raw) {
+        var o = JSON.parse(raw);
+        if (o && Array.isArray(o.list)) {
+          var list = [];
+          for (var i = 0; i < o.list.length && list.length < ALLEY_TOTAL; i++) {
+            if (shopName(o.list[i])) list.push(o.list[i]);
+          }
+          return { list: list };
+        }
+      }
+    } catch(e){}
+    return { list: [] };
+  }
+  function saveAlley(){
+    try { localStorage.setItem(ALLEY_KEY, JSON.stringify({ list: alley.list })); } catch(e){}
+  }
+  var alley = loadAlley();
+
+  var alleyBoard = $('alleyBoard'), alleyCountEl = $('alleyCount'), alleyLeftEl = $('alleyLeft');
+  var alleyOpenEl = $('alleyOpen'), alleyLastEl = $('alleyLast'), alleyResetBtn = $('alleyReset');
+  var prizeForm = $('prizeForm'), prizeName = $('prizeName'), prizePhone = $('prizePhone'), prizeConsent = $('prizeConsent');
+  var prizeErr = $('prizeErr'), prizeSubmit = $('prizeSubmit'), prizeGate = $('prizeGate'), prizeTicket = $('prizeTicket');
+  var ticketNo = $('ticketNo'), ticketName = $('ticketName'), ticketPhone = $('ticketPhone');
+
+  function alleyCounts(){
+    var c = {};
+    for (var i = 0; i < alley.list.length; i++) c[alley.list[i]] = (c[alley.list[i]] || 0) + 1;
+    return c;
+  }
+  function updatePrizeGate(){
+    var n = alley.list.length;
+    var open = (n >= ALLEY_TOTAL);
+    if (prizeSubmit) {
+      prizeSubmit.disabled = !open;
+      prizeSubmit.textContent = open ? '🎁 번호표 미리보기 받기' : '🔒 번호표 미리보기 받기 (10칸을 모으면 열림)';
+    }
+    if (prizeGate) {
+      prizeGate.classList.toggle('open', open);
+      prizeGate.textContent = open ? '🎁 10칸 완성 — 경품 응모가 열렸어요! (시연용 미리보기)' : ('🔒 지금 ' + n + ' / 10칸 · 10칸을 다 모으면 경품 응모가 열립니다.');
+    }
+  }
+  function renderAlley(justStamped){
+    if (!alleyBoard) return;
+    var n = alley.list.length;
+    alleyBoard.innerHTML = '';
+    for (var i = 0; i < ALLEY_TOTAL; i++) {
+      var done = i < n;
+      var cell = document.createElement('div');
+      cell.className = 'scell' + (done ? ' done' : '') + (justStamped && i === n - 1 ? ' pop' : '');
+      cell.setAttribute('role', 'listitem');
+      cell.setAttribute('aria-label', (i + 1) + '번 칸 ' + (done ? ('도장 완료 — ' + shopName(alley.list[i])) : '비어 있음'));
+      if (done) {
+        cell.innerHTML = '<span class="cseal" aria-hidden="true">印</span><span class="done-num" aria-hidden="true">' + (i + 1) + '</span>';
+      } else {
+        cell.innerHTML = '<span class="cnum" aria-hidden="true">' + (i + 1) + '</span>';
+      }
+      alleyBoard.appendChild(cell);
+    }
+    if (alleyCountEl) alleyCountEl.textContent = String(n);
+    if (alleyLeftEl) alleyLeftEl.textContent = (n >= ALLEY_TOTAL) ? '골목 10칸 모두 모았어요!' : ((ALLEY_TOTAL - n) + '칸 더 모으면 완성!');
+    if (alleyOpenEl) alleyOpenEl.hidden = (n < ALLEY_TOTAL);
+    if (alleyLastEl) {
+      if (n > 0) alleyLastEl.textContent = '최근 도장: ' + shopName(alley.list[n - 1]) + (n >= ALLEY_TOTAL ? ' · 10칸이 다 찼어요' : '');
+      else alleyLastEl.textContent = '아직 찍은 시연 도장이 없어요';
+    }
+    var counts = alleyCounts();
+    Array.prototype.forEach.call(document.querySelectorAll('.shopbtn'), function(b){
+      var id = b.getAttribute('data-shop');
+      var c = counts[id] || 0;
+      var badge = b.querySelector('.scount');
+      if (badge) { badge.textContent = String(c); badge.classList.toggle('on', c > 0); }
+      b.setAttribute('aria-label', (shopName(id) || '예시 가게') + ' 시연 도장 찍기 — 지금 ' + c + '칸');
+    });
+    updatePrizeGate();
+  }
+  Array.prototype.forEach.call(document.querySelectorAll('.shopbtn'), function(b){
+    on(b, 'click', function(){
+      if (alley.list.length >= ALLEY_TOTAL) {
+        showToast('골목 10칸이 다 찼어요. 초기화를 누르면 다시 찍을 수 있어요.', 2600);
+        return;
+      }
+      var id = b.getAttribute('data-shop');
+      if (!shopName(id)) return;
+      alley.list.push(id);
+      saveAlley();
+      renderAlley(true);
+      var n = alley.list.length;
+      if (n >= ALLEY_TOTAL) showToast('골목 10칸 완성! 상인회 경품 응모가 열렸어요.', 3200);
+      else showToast(shopName(id) + ' 시연 도장 1칸! (' + n + ' / 10)', 2200);
+    });
+  });
+  on(alleyResetBtn, 'click', function(){
+    alley = { list: [] };
+    saveAlley();
+    if (prizeTicket) prizeTicket.hidden = true;
+    if (prizeErr) prizeErr.textContent = '';
+    if (prizeName) prizeName.value = '';
+    if (prizePhone) prizePhone.value = '';
+    if (prizeConsent) prizeConsent.checked = false;
+    renderAlley(false);
+    showToast('시연 도장을 초기화했어요.', 2200);
+  });
+
+  /* 이름 가운데 가리기: 김민수 → 김○수, 두 글자 수현 → 수○ */
+  function maskName(s){
+    var ch = String(s || '').replace(/\s+/g, '').split('');
+    if (ch.length <= 0) return '';
+    if (ch.length === 1) return '○';
+    if (ch.length === 2) return ch[0] + '○';
+    var mid = '';
+    for (var i = 1; i < ch.length - 1; i++) mid += '○';
+    return ch[0] + mid + ch[ch.length - 1];
+  }
+  on(prizeForm, 'submit', function(e){
+    e.preventDefault();
+    if (alley.list.length < ALLEY_TOTAL) {
+      if (prizeErr) prizeErr.textContent = '10칸을 모두 모으면 번호표를 받을 수 있어요.';
+      return;
+    }
+    var nm = prizeName ? prizeName.value.replace(/^\s+|\s+$/g, '') : '';
+    var digits = prizePhone ? prizePhone.value.replace(/[^0-9]/g, '') : '';
+    if (!nm) {
+      if (prizeErr) prizeErr.textContent = '① 성함 또는 별명을 입력해 주세요.';
+      try { prizeName.focus(); } catch(err){}
+      return;
+    }
+    if (digits.length < 4) {
+      if (prizeErr) prizeErr.textContent = '② 전화번호를 입력해 주세요. (뒤 4자리만 번호표에 표시)';
+      try { prizePhone.focus(); } catch(err){}
+      return;
+    }
+    if (!prizeConsent || !prizeConsent.checked) {
+      if (prizeErr) prizeErr.textContent = '③ 개인정보 수집·이용 동의에 체크해 주세요.';
+      try { prizeConsent.focus(); } catch(err){}
+      return;
+    }
+    if (prizeErr) prizeErr.textContent = '';
+    if (ticketNo) ticketNo.textContent = '1번';
+    if (ticketName) ticketName.textContent = maskName(nm);
+    if (ticketPhone) ticketPhone.textContent = digits.slice(-4);
+    if (prizeTicket) prizeTicket.hidden = false;
+    /* 입력한 개인정보는 저장하지 않고 화면에서도 바로 비운다 (시연용) */
+    prizeName.value = ''; prizePhone.value = ''; prizeConsent.checked = false;
+    showToast('가린 번호표가 열렸어요 (시연용 · 저장·전송 없음)', 2800);
+    try { prizeTicket.scrollIntoView({ behavior:'smooth', block:'center' }); } catch(err){}
   });
 
   /* ═══════════════════════════════════════════════════════════
