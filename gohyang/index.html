@@ -32,156 +32,125 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&amp;display=swap">
 <style>
-  /* ── 원조 고향맛 뚝배기 — 크림 한지 · 황토 · 간장 브라운 · 붉은 낙관 팔레트 (정식 공개판) ── */
+  /* ── 원조 고향맛 뚝배기 「상권이」 간소화판 — 크림 한지 · 황토 · 간장 브라운 · 붉은 낙관 팔레트 ── */
   :root{
     color-scheme: light;
-    --ink:#2A1C12;          /* 간장 검정 */
+    --ink:#2A1C12;
     --ink-2:#3D2B1E;
     --ink-soft:#574333;
-    --ink-faint:#6A5645;    /* 크림 바탕에서 4.5:1 이상 */
-    --ochre:#C97A2B;        /* 황토 */
-    --ochre-bright:#EFB05A;
-    --ochre-deep:#7A4212;   /* 짙은 간장·황토 */
+    --ink-faint:#6A5645;
+    --ochre:#C97A2B;
+    --ochre-bright:#F6C77A;
+    --ochre-deep:#7A4212;
     --ochre-soft:#F7E2C0;
     --ochre-mist:#FCF3E1;
     --line:#E7D4B0;
     --line-soft:#F1E4CA;
-    --red:#B23B2B;          /* 붉은 낙관 */
+    --red:#B23B2B;
     --red-deep:#8B2A1E;
     --red-soft:#FBEAE4;
     --white:#ffffff;
     --shadow:0 8px 22px rgba(84,52,13,.09);
   }
   *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
-  html{
-    font-size:19px;
-    -webkit-text-size-adjust:100%;
-    scroll-behavior:smooth;
-    scroll-padding-top:.8rem;
-  }
-  html.lg{font-size:22px;}
+  html{font-size:18px;-webkit-text-size-adjust:100%;scroll-behavior:smooth;}
+  @media (min-width:420px){ html{font-size:19px;} }
   body{
-    margin:0;
-    background:#FBF4E6 linear-gradient(180deg,#FDF9F0 0%,#FAF2DF 50%,#F6EAD1 100%);
+    margin:0;min-height:100vh;min-height:100dvh;
+    background:#FBF4E6 linear-gradient(180deg,#FDF9F0 0%,#FAF2DF 55%,#F6EAD1 100%);
     color:var(--ink);
     font-family:"Pretendard",system-ui,-apple-system,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;
-    line-height:1.65;
-    padding-bottom:calc(4.8rem + env(safe-area-inset-bottom));
-    -webkit-font-smoothing:antialiased;
-    overflow-x:hidden;
-    overflow-wrap:anywhere;
+    line-height:1.6;-webkit-font-smoothing:antialiased;
+    overflow-x:hidden;overflow-wrap:anywhere;
   }
+  body.sheet-open{overflow:hidden;}
   img{max-width:100%;display:block;height:auto;}
-  h1,h2,h3{margin:0;font-family:"Jua","Pretendard",sans-serif;font-weight:400;line-height:1.22;letter-spacing:-.01em;word-break:keep-all;}
+  h1,h2,h3,h4{margin:0;font-family:"Jua","Pretendard",sans-serif;font-weight:400;line-height:1.22;letter-spacing:-.01em;word-break:keep-all;}
   p{margin:0;}
   a{color:inherit;}
   button{font:inherit;color:inherit;}
-  .wrap{width:100%;max-width:720px;margin:0 auto;padding:0 1rem;}
-
-  .preview-bar{
-    background:#3D2B1E;color:#FBEFD9;text-align:center;
-    font-size:.8rem;font-weight:800;letter-spacing:-.01em;line-height:1.35;
-    padding:.36rem .8rem;
-  }
+  [hidden]{display:none !important;}
+  :focus-visible{outline:3px solid #D99A00;outline-offset:2px;}
+  .wrap{width:100%;max-width:600px;margin:0 auto;padding:0 1rem;}
   .accent{height:6px;background:linear-gradient(90deg,#C97A2B 0%,#D9563A 50%,#B23B2B 100%);}
 
-  /* ── 1. 상단 헤더 ─────────────────────────────────────── */
-  .hero{
-    padding:.95rem 0 1.15rem;text-align:center;
-    background:
-      radial-gradient(60% 80% at 100% 0%, rgba(201,122,43,.16) 0%, rgba(201,122,43,0) 100%),
-      radial-gradient(55% 70% at 0% 100%, rgba(178,59,43,.07) 0%, rgba(178,59,43,0) 100%);
+  /* ══════════ 첫 화면 ══════════ */
+  .home{padding-top:.9rem;padding-bottom:1.6rem;}
+  .banner{
+    position:relative;border-radius:24px;overflow:hidden;aspect-ratio:3/2;
+    background:#EFE0C2;border:1px solid var(--line);box-shadow:0 10px 26px rgba(84,52,13,.2);
   }
-  .hero-top{display:flex;align-items:center;justify-content:space-between;gap:.5rem;}
-  .badge{
-    display:inline-flex;align-items:center;gap:.42em;min-width:0;flex:0 1 auto;
-    background:var(--ochre-soft);color:var(--ochre-deep);
-    font-size:.84rem;font-weight:800;letter-spacing:-.01em;line-height:1.25;
-    padding:.42em .8em;border-radius:999px;white-space:normal;text-align:left;
+  .banner-photo{width:100%;height:100%;object-fit:cover;}
+  .banner-tag{
+    position:absolute;left:.6rem;top:.6rem;background:rgba(42,28,18,.74);color:#FFF4DF;
+    font-size:.74rem;font-weight:800;line-height:1.2;padding:.32em .72em;border-radius:999px;
   }
-  .badge .pin{width:.5rem;height:.5rem;border-radius:50%;background:#C2410C;box-shadow:0 0 0 3px rgba(194,65,12,.2);flex:none;}
+  .banner-sign{
+    position:absolute;right:.6rem;bottom:.6rem;width:112px;height:80px;object-fit:cover;object-position:78% 62%;
+    border-radius:14px;border:3px solid #fff;box-shadow:0 4px 14px rgba(0,0,0,.28);transform:rotate(-2deg);
+  }
+  .eyebrow{margin-top:1rem;text-align:center;font-size:1rem;font-weight:800;color:var(--ochre-deep);letter-spacing:-.01em;word-break:keep-all;}
+  .home h1{margin-top:.15rem;text-align:center;font-size:clamp(1.85rem,8.8vw,2.5rem);color:var(--ink);letter-spacing:-.02em;white-space:nowrap;}
+  .brush{display:flex;align-items:center;justify-content:center;gap:.4rem;margin-top:.4rem;color:var(--ink-soft);font-family:"Jua",sans-serif;font-size:1rem;line-height:1.2;word-break:keep-all;}
+  .brush .cal{height:1.65rem;width:auto;flex:none;}
+  .brush .seal{height:1.3rem;width:auto;border-radius:3px;flex:none;}
+
+  .bigbtns{margin-top:1.1rem;display:grid;gap:.8rem;}
   .bigbtn{
-    flex:none;appearance:none;cursor:pointer;
-    border:1.5px solid #DDBB84;background:#fff;color:var(--ochre-deep);
-    font-weight:800;font-size:.88rem;line-height:1;border-radius:999px;
-    min-height:44px;min-width:54px;padding:.3em .7em;
+    display:flex;align-items:center;gap:.8rem;width:100%;text-align:left;cursor:pointer;appearance:none;border:0;
+    border-radius:22px;padding:.95rem .9rem;min-height:96px;color:#fff;position:relative;
+    box-shadow:0 6px 0 rgba(0,0,0,.2),0 10px 22px rgba(84,52,13,.16);
+    transition:transform .08s;
   }
-  .bigbtn[aria-pressed="true"]{background:var(--ochre-deep);border-color:var(--ochre-deep);color:#fff;}
-  .hero h1{
-    font-size:clamp(1.88rem,9.4vw,2.7rem);letter-spacing:-.02em;margin-top:.5rem;color:var(--ink);
-    white-space:nowrap;
-  }
-  .hero h1 .pot{color:var(--red-deep);}
-  .lead{
-    margin-top:.3rem;font-size:.96rem;font-weight:700;color:#4a3728;
-    letter-spacing:-.01em;word-break:keep-all;line-height:1.55;
-  }
-  .lead i{font-style:normal;color:#C9A26B;margin:0 .18em;}
-  .lead span{white-space:nowrap;}
-  .brush-card{
-    display:flex;align-items:center;justify-content:center;gap:.65rem;
-    margin-top:.75rem;padding:.5rem .8rem;
-    background:rgba(255,255,255,.78);border:1px solid #EAD9B8;border-radius:18px;
-  }
-  .brush-card .brush-img{height:2.95rem;width:auto;flex:none;}
-  .brush-card .seal-img{height:1.7rem;width:auto;border-radius:3px;flex:none;}
-  .brush-card .brush-msg{font-family:"Jua",sans-serif;font-size:1.02rem;line-height:1.3;color:#4a3420;letter-spacing:-.01em;text-align:left;word-break:keep-all;}
-  .cta{display:flex;gap:.55rem;margin-top:.85rem;}
-  .cta a{
-    flex:1 1 0;min-width:0;display:inline-flex;align-items:center;justify-content:center;gap:.3em;
-    text-decoration:none;font-weight:800;font-size:.98rem;border-radius:16px;
-    min-height:56px;padding:.5em .4em;line-height:1.15;white-space:nowrap;
-  }
-  .btn-call{background:var(--ink);color:var(--ochre-bright);box-shadow:0 4px 0 #000;}
-  .btn-map{background:#fff;color:var(--ochre-deep);border:1.5px solid #DDBB84;box-shadow:0 4px 0 rgba(84,52,13,.08);}
-  .btn-call:active,.btn-map:active{transform:translateY(2px);}
-  .hero-photo{
-    position:relative;display:block;width:100%;margin-top:.95rem;padding:0;
-    appearance:none;border:0;background:none;cursor:pointer;text-align:left;
-  }
-  .hero-photo .ph{
-    display:block;border-radius:20px;overflow:hidden;aspect-ratio:4/3;background:#EFE0C2;
-    border:1px solid var(--line);box-shadow:0 8px 20px rgba(84,52,13,.16);
-  }
-  .hero-photo img{width:100%;height:100%;object-fit:cover;}
-  .hero-photo .ph-tag{
-    position:absolute;right:.6rem;bottom:.6rem;pointer-events:none;
-    background:rgba(42,28,18,.8);color:#FFF4DF;font-size:.76rem;font-weight:800;
-    padding:.28em .7em;border-radius:999px;line-height:1.2;
-  }
-  .hero-cap{margin-top:.45rem;font-size:.86rem;font-weight:700;color:var(--ink-faint);text-align:center;word-break:keep-all;}
+  .bigbtn:active{transform:translateY(3px);box-shadow:0 3px 0 rgba(0,0,0,.2);}
+  .bigbtn .ico{flex:none;width:3.05rem;height:3.05rem;border-radius:50%;background:rgba(255,255,255,.2);display:grid;place-items:center;font-size:1.7rem;line-height:1;}
+  .bigbtn .txt{flex:1;min-width:0;display:flex;flex-direction:column;gap:.1rem;}
+  .bigbtn b{font-family:"Jua",sans-serif;font-weight:400;font-size:1.42rem;letter-spacing:-.01em;line-height:1.18;word-break:keep-all;}
+  .bigbtn small{font-size:.84rem;font-weight:700;opacity:.95;letter-spacing:-.01em;line-height:1.3;word-break:keep-all;}
+  .bigbtn .chev{flex:none;font-family:sans-serif;font-size:1.9rem;line-height:1;opacity:.85;}
+  .bigbtn.story{background:linear-gradient(135deg,#9A5519 0%,#7A4212 100%);}
+  .bigbtn.survey{background:linear-gradient(135deg,#C04532 0%,#8B2A1E 100%);}
+  .bigbtn.stamp{background:linear-gradient(135deg,#3A2A1E 0%,#241811 100%);color:#FFE9C4;}
+  .bigbtn.stamp .ico{background:rgba(255,233,196,.16);}
+  .bigbtn.stamp small{color:#FFE9C4;}
 
-  /* ── 섹션 공통 ───────────────────────────────────────── */
-  .sec{margin-top:1.8rem;}
-  .sec-head{display:flex;align-items:center;gap:.5rem;margin-bottom:.7rem;}
-  .sec-head .bar{width:.32rem;height:1.15em;border-radius:4px;background:var(--ochre);flex:none;}
-  .sec-head h2{font-size:1.4rem;color:var(--ink);}
-  .sec-head .note{margin-left:auto;font-size:.8rem;font-weight:700;color:var(--ink-faint);white-space:nowrap;}
-  .card{background:#fff;border:1px solid var(--line);border-radius:22px;box-shadow:var(--shadow);padding:1.05rem .95rem;}
-  .fine{margin-top:.7rem;font-size:.85rem;font-weight:700;color:var(--ink-faint);line-height:1.6;word-break:keep-all;}
-  .fine span{white-space:nowrap;}
-
-  /* ── 1.5 1분 가게 소개 (음성) ─────────────────────────── */
-  .intro{
-    margin-top:.2rem;padding:1.05rem .9rem .95rem;
-    background:linear-gradient(180deg,#FFFDF6 0%,#FBF0DA 100%);
-    border:1px solid var(--line);border-radius:24px;box-shadow:var(--shadow);
+  .aux{margin-top:1rem;display:grid;grid-template-columns:1fr 1fr;gap:.6rem;}
+  .auxbtn{
+    appearance:none;cursor:pointer;min-height:54px;padding:.5em .5em;border:1.5px solid #DDBB84;border-radius:16px;
+    background:#fff;color:var(--ochre-deep);font-weight:800;font-size:.94rem;line-height:1.2;word-break:keep-all;
+    box-shadow:0 3px 0 rgba(84,52,13,.08);
   }
-  .intro-head{display:flex;align-items:center;gap:.5rem;}
-  .intro-head .bar{width:.32rem;height:1.2em;border-radius:4px;background:var(--ochre);flex:none;}
-  .intro-head h2{font-size:1.42rem;color:var(--ochre-deep);}
-  .intro-head h2 em{font-style:normal;color:var(--red);}
+  .auxbtn:active{transform:translateY(2px);}
+  .home-foot{margin-top:1.15rem;text-align:center;font-size:.85rem;font-weight:700;color:var(--ink-faint);line-height:1.65;word-break:keep-all;}
+  .home-foot a{color:var(--ochre-deep);font-weight:800;text-decoration:none;}
+
+  /* ══════════ 내부 화면 공통 ══════════ */
+  .topbar{position:sticky;top:0;z-index:30;background:rgba(253,249,240,.96);border-bottom:1px solid var(--line);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);}
+  .topbar-in{max-width:600px;margin:0 auto;padding:.42rem 1rem;display:flex;align-items:center;gap:.35rem;}
+  .backbtn{
+    flex:none;appearance:none;cursor:pointer;border:1.5px solid #DDBB84;background:#fff;color:var(--ochre-deep);
+    font-weight:800;font-size:1rem;border-radius:999px;min-height:46px;padding:.3em .85em;line-height:1;white-space:nowrap;
+  }
+  .backbtn:active{transform:translateY(2px);}
+  .topbar h2{flex:1;text-align:center;font-size:1.18rem;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+  .back-ghost{visibility:hidden;pointer-events:none;}
+  .view-body{padding-top:.9rem;padding-bottom:2.2rem;}
+
+  .card{background:#fff;border:1px solid var(--line);border-radius:22px;box-shadow:var(--shadow);padding:1rem .95rem;margin-top:.85rem;}
+  .card:first-child{margin-top:0;}
+  .card-h{display:flex;align-items:center;gap:.45rem;font-size:1.18rem;color:var(--ochre-deep);margin-bottom:.6rem;word-break:keep-all;}
+  .card-h::before{content:"";width:.3rem;height:1.05em;border-radius:3px;background:var(--ochre);flex:none;}
+  .fine{margin-top:.6rem;font-size:.82rem;font-weight:700;color:var(--ink-faint);line-height:1.55;word-break:keep-all;}
+  .fine a{color:var(--ochre-deep);font-weight:800;}
+
+  /* ── 1분 가게 소개 (음성) ── */
   .voice-btn{
-    display:flex;align-items:center;justify-content:center;gap:.5em;width:100%;
-    margin-top:.7rem;min-height:58px;padding:.5em .8em;cursor:pointer;
-    appearance:none;border:2px solid var(--ink);border-radius:16px;
-    background:var(--ink);color:var(--ochre-bright);box-shadow:0 4px 0 #000;
-    font-family:"Jua",sans-serif;font-size:1.16rem;letter-spacing:-.01em;line-height:1.2;
-    word-break:keep-all;text-align:center;
+    display:flex;align-items:center;justify-content:center;gap:.5em;width:100%;min-height:62px;padding:.55em .8em;cursor:pointer;
+    appearance:none;border:2px solid var(--ink);border-radius:16px;background:var(--ink);color:var(--ochre-bright);box-shadow:0 4px 0 #000;
+    font-family:"Jua",sans-serif;font-size:1.14rem;letter-spacing:-.01em;line-height:1.2;word-break:keep-all;text-align:center;
   }
   .voice-btn:active{transform:translateY(2px);}
-  .voice-btn:focus-visible{outline:3px solid #D99A00;outline-offset:3px;}
-  .voice-btn .v-ico{flex:none;font-size:1.25em;line-height:1;}
+  .voice-btn[aria-pressed="true"]{background:#fff;color:var(--ochre-deep);border-color:var(--ochre-deep);box-shadow:0 0 0 3px rgba(201,122,43,.22),0 4px 0 rgba(70,45,5,.08);}
   .voice-btn .v-bar{display:none;align-items:flex-end;gap:2px;height:.95em;flex:none;}
   .voice-btn .v-bar i{display:block;width:3px;height:35%;border-radius:2px;background:currentColor;}
   .voice-btn.playing .v-bar{display:inline-flex;}
@@ -189,744 +158,697 @@
   .voice-btn.playing .v-bar i:nth-child(2){animation-delay:.15s;}
   .voice-btn.playing .v-bar i:nth-child(3){animation-delay:.3s;}
   @keyframes vbar{0%,100%{height:30%}50%{height:100%}}
-  .voice-btn[aria-pressed="true"]{
-    background:#fff;color:var(--ochre-deep);border-color:var(--ochre-deep);
-    box-shadow:0 0 0 3px rgba(201,122,43,.22),0 4px 0 rgba(70,45,5,.08);
-  }
-  .voice-track{width:100%;height:6px;border-radius:99px;background:#F1E2C2;overflow:hidden;margin-top:.4rem;}
+  .voice-track{width:100%;height:8px;border-radius:99px;background:#F1E2C2;overflow:hidden;margin-top:.55rem;}
   .voice-track span{display:block;height:100%;width:0%;border-radius:99px;background:var(--ochre);transition:width .2s linear;}
-  .voice-note{
-    margin-top:.4rem;font-size:.88rem;font-weight:700;color:var(--ink-faint);
-    line-height:1.5;text-align:center;word-break:keep-all;
-  }
+  .voice-note{margin-top:.4rem;font-size:.88rem;font-weight:700;color:var(--ink-faint);line-height:1.5;text-align:center;word-break:keep-all;}
   .voice-note.playing{color:var(--ochre-deep);}
-  .intro-script{margin-top:.65rem;border:1px solid var(--line);border-radius:14px;background:rgba(255,255,255,.85);}
-  .intro-script summary{
-    cursor:pointer;list-style:none;display:flex;align-items:center;justify-content:center;gap:.4em;
-    min-height:44px;padding:.5em .8em;font-size:.9rem;font-weight:800;color:var(--ochre-deep);
-    line-height:1.3;word-break:keep-all;
-  }
-  .intro-script summary::-webkit-details-marker{display:none;}
-  .intro-script summary .chev{font-family:sans-serif;font-size:.75em;line-height:1;transition:transform .2s;}
-  .intro-script[open] summary .chev{transform:rotate(180deg);}
-  .intro-script .script-body{padding:0 .85rem .8rem;}
-  .intro-script .script-body p{font-size:.9rem;font-weight:600;color:var(--ink-2);line-height:1.75;word-break:keep-all;}
-  .intro-script .script-body p + p{margin-top:.35rem;}
+  details.script{margin-top:.6rem;border:1px solid var(--line);border-radius:14px;background:rgba(255,255,255,.82);}
+  details.script summary{cursor:pointer;list-style:none;display:flex;align-items:center;justify-content:center;gap:.4em;min-height:46px;padding:.5em .8em;font-size:.9rem;font-weight:800;color:var(--ochre-deep);line-height:1.3;word-break:keep-all;}
+  details.script summary::-webkit-details-marker{display:none;}
+  details.script summary .chev{font-family:sans-serif;font-size:.75em;line-height:1;transition:transform .2s;}
+  details.script[open] summary .chev{transform:rotate(180deg);}
+  details.script .script-body{padding:0 .85rem .8rem;}
+  details.script .script-body p{font-size:.9rem;font-weight:600;color:var(--ink-2);line-height:1.75;word-break:keep-all;}
+  details.script .script-body p + p{margin-top:.35rem;}
 
-  /* ── 2. 대표 메뉴 + 전체 메뉴 ─────────────────────────── */
-  .menu-group + .menu-group{margin-top:.85rem;padding-top:.8rem;border-top:1px dashed var(--line);}
-  .menu-group h3{font-size:1.14rem;color:var(--ochre-deep);display:flex;align-items:center;gap:.4rem;flex-wrap:wrap;}
-  .menu-group h3::before{content:"";width:.3rem;height:.95em;border-radius:3px;background:var(--ochre);}
-  .menu-group h3 small{font-family:"Pretendard",sans-serif;font-size:.76rem;font-weight:800;color:var(--ink-faint);letter-spacing:0;}
-  ul.rows{list-style:none;margin:.25rem 0 0;padding:0;}
-  ul.rows li{display:flex;align-items:baseline;gap:.5rem;padding:.34rem 0;font-size:1.02rem;min-height:2.1rem;}
+  /* ── 15초 영상 ── */
+  .film-stage{display:flex;justify-content:center;}
+  .film-stage video{width:100%;max-width:290px;height:auto;aspect-ratio:9/16;border-radius:18px;background:#000;border:2px solid #E2C48F;box-shadow:0 8px 18px rgba(84,52,13,.18);object-fit:cover;}
+  .film-note{margin-top:.55rem;text-align:center;font-size:.85rem;font-weight:700;color:var(--ink-faint);line-height:1.5;word-break:keep-all;}
+  .film-note b{color:var(--ochre-deep);}
+
+  /* ── 대표 메뉴 ── */
+  .mrow{display:flex;gap:.75rem;align-items:center;padding:.6rem 0;border-top:1px dashed var(--line);}
+  .mrow:first-of-type{border-top:0;padding-top:0;margin-top:.2rem;}
+  .mrow img{flex:none;width:86px;height:74px;object-fit:cover;border-radius:14px;border:1px solid var(--line);}
+  .mrow .m-info{flex:1;min-width:0;}
+  .mrow .m-name{font-family:"Jua",sans-serif;font-size:1.1rem;color:var(--ink);display:flex;align-items:baseline;justify-content:space-between;gap:.45rem;flex-wrap:wrap;}
+  .mrow .m-price{font-family:"Pretendard",sans-serif;font-size:.9rem;font-weight:900;color:var(--red-deep);white-space:nowrap;}
+  .mrow .m-desc{font-size:.85rem;font-weight:600;color:var(--ink-soft);line-height:1.5;word-break:keep-all;margin-top:.12rem;}
+  .meals{margin-top:.7rem;background:var(--ochre-mist);border:1px solid var(--line-soft);border-radius:14px;padding:.6rem .8rem;font-size:.9rem;font-weight:700;color:var(--ink-2);line-height:1.6;word-break:keep-all;}
+  .meals b{color:var(--ochre-deep);}
+  details.fullmenu{margin-top:.8rem;border:1px solid var(--line);border-radius:16px;overflow:hidden;}
+  details.fullmenu summary{cursor:pointer;list-style:none;min-height:54px;display:flex;align-items:center;justify-content:center;gap:.45em;font-family:"Jua",sans-serif;font-size:1.02rem;color:var(--ochre-deep);background:var(--ochre-mist);padding:.5em .8em;line-height:1.25;word-break:keep-all;text-align:center;}
+  details.fullmenu summary::-webkit-details-marker{display:none;}
+  details.fullmenu summary .chev{font-family:sans-serif;font-size:.8em;transition:transform .2s;}
+  details.fullmenu[open] summary .chev{transform:rotate(180deg);}
+  .fm-body{padding:.6rem .85rem .85rem;}
+  .fm-group + .fm-group{margin-top:.65rem;padding-top:.55rem;border-top:1px dashed var(--line);}
+  .fm-group h4{margin:0 0 .15rem;font-family:"Pretendard",sans-serif;font-size:.96rem;font-weight:800;color:var(--ochre-deep);}
+  .fm-group h4 small{font-weight:700;color:var(--ink-faint);font-size:.82em;margin-left:.25em;}
+  ul.rows{list-style:none;margin:0;padding:0;}
+  ul.rows li{display:flex;align-items:baseline;flex-wrap:wrap;gap:.45rem;padding:.2rem 0;font-size:.94rem;}
   ul.rows .name{font-weight:700;color:var(--ink);}
-  ul.rows .dots{flex:1;border-bottom:1.5px dotted #DEC9A0;transform:translateY(-.22em);min-width:.6rem;}
+  ul.rows .dots{flex:1;border-bottom:1.5px dotted #DEC9A0;transform:translateY(-.2em);min-width:.5rem;}
   ul.rows .won{font-weight:800;color:var(--ink);white-space:nowrap;font-variant-numeric:tabular-nums;}
-  /* 대표 메뉴 — 크게 */
-  ul.rows.big{margin-top:.35rem;}
-  ul.rows.big li{padding:.5rem 0;font-size:1.1rem;min-height:2.5rem;}
-  ul.rows.big .name{font-weight:800;}
-  ul.rows.big .won{font-size:1.14rem;font-weight:900;color:var(--red-deep);}
-  /* 소 · 중 · 대 크기별 가격 */
-  ul.rows li.row-sizes{flex-wrap:wrap;row-gap:.15rem;}
-  ul.rows .sizes{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:.15rem .45rem;margin-left:auto;font-weight:800;font-size:.96rem;color:var(--ink);font-variant-numeric:tabular-nums;}
-  ul.rows .sizes .sz{display:inline-flex;align-items:baseline;gap:.18em;white-space:nowrap;}
-  ul.rows .sizes .sz small{
-    font-size:.72em;font-weight:800;color:var(--ochre-deep);background:var(--ochre-soft);
-    border-radius:5px;padding:0 .3em;line-height:1.45;
-  }
-  .more-btn{
-    display:flex;align-items:center;justify-content:center;gap:.45em;width:100%;
-    margin-top:.9rem;min-height:56px;padding:.5em .8em;appearance:none;cursor:pointer;
-    border:2px solid var(--ochre-deep);border-radius:16px;background:var(--ochre-mist);
-    color:var(--ochre-deep);font-family:"Jua",sans-serif;font-size:1.14rem;letter-spacing:-.01em;line-height:1.2;
-  }
-  .more-btn:active{transform:translateY(2px);}
-  .more-btn[aria-expanded="true"]{background:var(--ochre-deep);border-color:var(--ochre-deep);color:#FFF6E4;}
-  .more-btn .chev{font-family:sans-serif;font-size:.85em;line-height:1;transition:transform .2s;}
-  .more-btn[aria-expanded="true"] .chev{transform:rotate(180deg);}
-  #fullMenu{margin-top:.95rem;}
-  #fullMenu[hidden]{display:none;}
+  ul.rows .sizes{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:.45rem;font-weight:800;font-size:.86rem;white-space:nowrap;color:var(--ink);font-variant-numeric:tabular-nums;margin-left:auto;}
+  ul.rows .sz small{font-size:.78em;font-weight:800;color:var(--ochre-deep);background:var(--ochre-soft);border-radius:5px;padding:0 .28em;margin-right:.1em;}
+  .menu-board{margin-top:.7rem;}
+  .menu-board img{width:100%;border-radius:14px;border:1px solid var(--line);}
+  .menu-board figcaption{margin-top:.35rem;font-size:.8rem;font-weight:700;color:var(--ink-faint);text-align:center;word-break:keep-all;}
 
-  /* ── 3. 가게 사진 슬라이드 ─────────────────────────────── */
-  .slides{
-    display:flex;gap:.6rem;overflow-x:auto;scroll-snap-type:x mandatory;
-    -webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;
-    padding:0 .1rem .35rem;margin:0 -.1rem;min-width:0;
-  }
-  .slides::-webkit-scrollbar{height:5px;}
-  .slides::-webkit-scrollbar-thumb{background:#DDBB84;border-radius:4px;}
-  .slide{
-    flex:0 0 auto;width:72%;max-width:280px;scroll-snap-align:start;scroll-snap-stop:always;
-    appearance:none;border:0;background:none;padding:0;margin:0;cursor:pointer;text-align:left;
-  }
-  .slide .ph{position:relative;display:block;border-radius:16px;overflow:hidden;aspect-ratio:4/3;background:#EFE0C2;box-shadow:0 4px 12px rgba(84,52,13,.13);}
-  .slide img{width:100%;height:100%;object-fit:cover;}
-  .slide .tag{
-    position:absolute;left:.45rem;top:.45rem;
-    background:rgba(139,42,30,.92);color:#FFF3E8;font-size:.72rem;font-weight:800;
-    padding:.25em .6em;border-radius:999px;letter-spacing:-.01em;line-height:1.2;
-  }
-  .slide .cap{display:block;margin-top:.35rem;font-size:.86rem;font-weight:700;color:#4a3728;line-height:1.35;padding:0 .1rem;word-break:keep-all;}
+  /* ── 가게 정보 ── */
+  .info-dl{margin:0;}
+  .info-row{display:flex;gap:.7rem;padding:.5rem 0;border-top:1px dashed var(--line);font-size:.96rem;}
+  .info-row:first-child{border-top:0;padding-top:0;}
+  .info-row dt{flex:none;width:4.1rem;font-weight:800;color:var(--ochre-deep);}
+  .info-row dd{margin:0;flex:1;min-width:0;font-weight:700;color:var(--ink);line-height:1.5;word-break:keep-all;}
+  .info-row dd small{display:block;font-size:.78rem;font-weight:600;color:var(--ink-faint);}
+  .info-row dd a.tel{color:var(--ink);text-decoration:none;font-weight:900;font-size:1.04rem;}
+  .map-btns{display:grid;grid-template-columns:1fr 1fr 1fr;gap:.5rem;margin-top:.8rem;}
+  .map-btns a{display:inline-flex;align-items:center;justify-content:center;min-height:54px;border-radius:14px;text-decoration:none;font-weight:800;font-size:.94rem;line-height:1.15;text-align:center;word-break:keep-all;border:1.5px solid #DDBB84;background:#fff;color:var(--ochre-deep);padding:.3em .35em;}
+  .map-btns a.mb-naver{background:#03C75A;border-color:#03C75A;color:#fff;}
+  .map-btns a.mb-google{background:#fff;color:#1A73E8;border-color:#A9C4F5;}
+  .map-btns a.mb-call{background:var(--ink);border-color:var(--ink);color:var(--ochre-bright);}
+  .gal{display:grid;grid-template-columns:1fr 1fr;gap:.6rem;}
+  .gal figure{margin:0;}
+  .gal img{width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:14px;border:1px solid var(--line);}
+  .gal figcaption{margin-top:.25rem;font-size:.8rem;font-weight:700;color:var(--ink-faint);text-align:center;word-break:keep-all;}
 
-  /* ── 4. 오시는 길 · 가게 정보 ──────────────────────────── */
-  .info-row{display:flex;align-items:baseline;gap:.8rem;padding:.65rem 0;border-bottom:1px solid var(--line-soft);}
-  .info-row:first-child{padding-top:.05rem;}
-  .info-row:last-child{border-bottom:0;padding-bottom:.05rem;}
-  .info-row dt{flex:0 0 4.7rem;font-size:.9rem;font-weight:800;color:var(--ochre-deep);line-height:1.45;}
-  .info-row dd{margin:0;flex:1;min-width:0;font-size:1.02rem;font-weight:800;color:var(--ink);line-height:1.45;word-break:keep-all;}
-  .info-row dd small{display:block;font-size:.86rem;font-weight:700;color:var(--ink-faint);margin-top:.15rem;line-height:1.5;}
-  .tel{color:var(--ochre-deep);text-decoration:none;font-size:1.26rem;font-family:"Jua",sans-serif;letter-spacing:.01em;white-space:nowrap;}
-  .tbd{
-    display:inline-block;background:var(--ochre-mist);border:1.5px dashed #D2AC70;color:var(--ochre-deep);
-    border-radius:10px;padding:.02em .55em;font-size:.95em;font-weight:800;line-height:1.5;
-  }
-  .map-btns{display:flex;gap:.5rem;margin-top:.9rem;}
-  .map-btns a{
-    flex:1 1 0;min-width:0;display:inline-flex;align-items:center;justify-content:center;
-    text-decoration:none;font-weight:800;font-size:.9rem;border-radius:14px;min-height:52px;
-    padding:.4em .2em;white-space:nowrap;line-height:1.1;
-  }
-  .mb-naver{background:#067A3A;color:#fff;}
-  .mb-google{background:#fff;color:var(--ink);border:1.5px solid #D8C6A2;}
-  .mb-call{background:var(--ink);color:var(--ochre-bright);}
+  /* ── 설문 · 리뷰 탭 ── */
+  .tabs{display:grid;grid-template-columns:1fr 1fr;gap:.5rem;margin-bottom:.8rem;}
+  .tab{appearance:none;cursor:pointer;min-height:56px;border-radius:16px;border:2px solid #DDBB84;background:#fff;color:var(--ochre-deep);font-family:"Jua",sans-serif;font-size:1.06rem;line-height:1.2;padding:.3em .4em;word-break:keep-all;}
+  .tab[aria-selected="true"]{background:var(--ochre-deep);border-color:var(--ochre-deep);color:#FFF6E4;box-shadow:inset 0 -3px 0 rgba(0,0,0,.2);}
+  .panel-lead{font-size:.95rem;font-weight:700;color:var(--ink-soft);line-height:1.6;word-break:keep-all;margin-bottom:.6rem;}
+  .panel-lead b{color:var(--ochre-deep);}
+  .formbox{margin-top:.2rem;border:1px solid var(--line);border-radius:18px;overflow:hidden;background:#fff;box-shadow:var(--shadow);}
+  .formbox iframe{display:block;width:100%;height:760px;border:0;background:#fff;}
+  .form-fallback{margin-top:.6rem;font-size:.86rem;font-weight:700;color:var(--ink-faint);line-height:1.6;text-align:center;word-break:keep-all;}
+  .openlink{display:inline-flex;align-items:center;justify-content:center;gap:.3em;min-height:50px;margin-top:.5rem;padding:.4em 1em;border-radius:14px;border:1.5px solid #DDBB84;background:#fff;color:var(--ochre-deep);font-weight:800;font-size:.92rem;text-decoration:none;word-break:keep-all;}
+  .golink{display:flex;align-items:center;gap:.7rem;min-height:76px;padding:.7rem .85rem;margin-top:.7rem;border-radius:18px;text-decoration:none;color:#fff;font-weight:800;box-shadow:0 5px 0 rgba(0,0,0,.16);}
+  .golink:active{transform:translateY(2px);}
+  .golink .badge{flex:none;width:2.6rem;height:2.6rem;border-radius:50%;background:rgba(255,255,255,.22);display:grid;place-items:center;font-family:"Jua",sans-serif;font-size:1.34rem;line-height:1;}
+  .golink .gt{flex:1;min-width:0;display:flex;flex-direction:column;gap:.05rem;}
+  .golink .gt b{font-family:"Jua",sans-serif;font-weight:400;font-size:1.18rem;line-height:1.2;}
+  .golink .gt small{font-size:.8rem;font-weight:700;opacity:.95;line-height:1.35;word-break:keep-all;}
+  .golink .ar{flex:none;font-size:1.4rem;line-height:1;}
+  .golink.nv{background:linear-gradient(135deg,#03C75A,#029B45);}
+  .golink.gg{background:linear-gradient(135deg,#4285F4,#2B6CD9);}
+  .review-tip{margin-top:.8rem;background:var(--ochre-mist);border:1px solid var(--line-soft);border-radius:14px;padding:.6rem .8rem;font-size:.85rem;font-weight:700;color:var(--ink-soft);line-height:1.55;word-break:keep-all;}
 
-  /* ── 5. 손님 참여 (10초 설문 · 카톡 공유) ───────────────── */
-  .svc{
-    border-radius:26px;overflow:hidden;background:#fff;
-    border:2px solid #EAB7A4;box-shadow:0 12px 28px rgba(139,42,30,.13);
+  /* ── 10칸 도장판 ── */
+  .stamp-hero{background:linear-gradient(180deg,#FFFDF6 0%,#FBF0DA 100%);border:1px solid var(--line);border-radius:22px;padding:.95rem .9rem;text-align:center;box-shadow:var(--shadow);}
+  .stamp-kicker{font-family:"Jua",sans-serif;font-size:1.08rem;color:var(--ochre-deep);line-height:1.3;}
+  .stamp-benefit{margin-top:.15rem;font-family:"Jua",sans-serif;font-size:1.48rem;color:var(--ink);line-height:1.28;word-break:keep-all;}
+  .stamp-benefit span{display:inline-block;font-size:.98rem;color:var(--red-deep);white-space:nowrap;}
+  .stamp-meter{margin-top:.85rem;display:flex;align-items:baseline;justify-content:center;flex-wrap:wrap;gap:.15rem .4rem;font-size:1rem;font-weight:800;color:var(--ink);}
+  .stamp-meter b{font-family:"Jua",sans-serif;font-weight:400;font-size:1.85rem;color:var(--red-deep);line-height:1;}
+  .stamp-meter .left{font-size:.84rem;font-weight:700;color:var(--ink-faint);}
+  .board{margin-top:.7rem;display:grid;grid-template-columns:repeat(5,1fr);gap:.55rem;background:#fff;border:1px solid var(--line);border-radius:22px;padding:.8rem .7rem;box-shadow:var(--shadow);}
+  .scell{
+    aspect-ratio:1;border-radius:50%;border:2px dashed #DCC194;background:#FFFDF8;display:grid;place-items:center;
+    position:relative;font-family:"Jua",sans-serif;font-size:1.35rem;color:#C4A578;line-height:1;
   }
-  .svc-banner{background:linear-gradient(135deg,#B23B2B 0%,#8E2A1D 100%);color:#fff;padding:.95rem .9rem .9rem;text-align:center;}
-  .svc-banner h2{font-size:1.4rem;letter-spacing:-.01em;}
-  .svc-banner p{margin-top:.35rem;font-size:.9rem;font-weight:700;line-height:1.5;color:#fff;word-break:keep-all;}
-  .svc-banner p em{
-    font-style:normal;background:rgba(255,255,255,.96);color:var(--red-deep);
-    border-radius:999px;padding:.05em .55em;white-space:nowrap;font-weight:900;
+  .scell.done{border:2px solid var(--red);background:var(--red-soft);color:var(--red-deep);}
+  .scell .cseal{
+    width:82%;height:82%;border-radius:50%;background:var(--red);color:#fff;display:grid;place-items:center;
+    font-family:"Jua",sans-serif;font-size:1.45rem;line-height:1;box-shadow:inset 0 0 0 3px rgba(255,255,255,.32);transform:rotate(-8deg);
   }
-  .svc-body{padding:1rem .85rem 1rem;}
-  .go{
-    display:flex;align-items:center;justify-content:center;gap:.4em;width:100%;margin-top:.6rem;
-    text-decoration:none;text-align:center;border-radius:16px;min-height:56px;padding:.55em .8em;
-    font-weight:800;line-height:1.2;appearance:none;cursor:pointer;border:0;
+  .scell .done-num{position:absolute;top:-.25rem;left:-.25rem;width:1.35rem;height:1.35rem;border-radius:50%;background:var(--ink);color:#FFE9C4;font-family:"Pretendard",sans-serif;font-size:.68rem;font-weight:900;display:grid;place-items:center;}
+  .scell.pop{animation:stampPop .45s ease-out;}
+  @keyframes stampPop{0%{transform:scale(.55);opacity:.25}60%{transform:scale(1.14);opacity:1}100%{transform:scale(1)}}
+  .done-banner{margin-top:.85rem;background:var(--red-soft);border:2px solid var(--red);border-radius:18px;padding:.8rem .8rem;text-align:center;color:var(--red-deep);font-weight:800;font-size:1rem;line-height:1.5;word-break:keep-all;}
+  .done-banner b{display:inline-block;background:var(--red);color:#fff;border-radius:10px;padding:.1em .55em;font-family:"Jua",sans-serif;font-weight:400;font-size:1.26rem;margin:0 .1em;vertical-align:baseline;}
+  .done-banner small{display:block;margin-top:.25rem;font-size:.83rem;font-weight:700;color:var(--ink-soft);}
+  .stampbtn{
+    margin-top:.85rem;width:100%;min-height:64px;appearance:none;cursor:pointer;border:2px solid var(--ink);border-radius:18px;
+    background:var(--ink);color:var(--ochre-bright);font-family:"Jua",sans-serif;font-size:1.16rem;line-height:1.2;box-shadow:0 4px 0 #000;
+    padding:.5em .7em;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.12rem;word-break:keep-all;
   }
-  .go:active{transform:translateY(2px);}
-  .go-gold{background:var(--ochre-deep);color:#fff;font-family:"Jua",sans-serif;font-size:1.22rem;font-weight:400;box-shadow:0 4px 0 #4F2A08;white-space:nowrap;}
-  .svc-go{margin-top:0;min-height:62px;}
-  .svc-lead{font-size:1.02rem;font-weight:700;color:var(--ink);text-align:center;line-height:1.6;margin-bottom:.75rem;word-break:keep-all;}
-  .svc-lead b{color:var(--red-deep);font-weight:900;}
-  .go-share{margin-top:.55rem;background:#FEE500;color:#191600;font-family:"Jua",sans-serif;font-size:1.14rem;font-weight:400;box-shadow:0 4px 0 #BFA900;white-space:normal;word-break:keep-all;line-height:1.25;}
-  .go-share:active{transform:translateY(2px);box-shadow:0 2px 0 #BFA900;}
-  /* 오픈 준비 버튼(사용 안 함) */
-  .go-wait{
-    background:#F1E6D2;color:#6A5645;font-family:"Jua",sans-serif;font-size:1.1rem;font-weight:400;
-    border:2px dashed #C6A368;box-shadow:none;white-space:normal;word-break:keep-all;line-height:1.25;
-  }
-  .wait-msg{
-    display:none;margin-top:.55rem;border-radius:14px;background:var(--ochre-mist);border:1.5px solid #E3C48E;
-    color:#6B3E0E;font-size:.92rem;font-weight:800;line-height:1.55;text-align:center;padding:.6rem .7rem;word-break:keep-all;
-  }
-  .wait-msg.on{display:block;}
-  .svc-sharemsg{display:none;margin-top:.6rem;border-radius:14px;background:var(--red-soft);border:1.5px solid #EAB7A4;color:#8E2A17;font-size:.95rem;font-weight:800;line-height:1.55;text-align:center;padding:.6rem .7rem;word-break:keep-all;}
-  .svc-sharemsg.on{display:block;}
-  .svc-sharemsg .url{display:block;margin-top:.35rem;font-size:.82rem;font-weight:700;color:var(--ink-soft);word-break:break-all;user-select:all;-webkit-user-select:all;}
-  .svc-note{margin-top:.75rem;font-size:.92rem;font-weight:700;color:var(--ink-2);text-align:center;line-height:1.6;word-break:keep-all;}
-  .svc-note b{color:var(--red-deep);}
+  .stampbtn:active{transform:translateY(2px);}
+  .stampbtn small{font-family:"Pretendard",sans-serif;font-size:.76rem;font-weight:700;opacity:.92;}
+  .stampbtn.reset{background:var(--red);border-color:var(--red-deep);color:#fff;box-shadow:0 4px 0 #6d1f15;}
+  .stamp-note{margin-top:.7rem;font-size:.8rem;font-weight:700;color:var(--ink-faint);line-height:1.55;text-align:center;word-break:keep-all;}
 
-  /* ── 6. 솔직한 후기 ───────────────────────────────────── */
-  .review-lead{font-size:1.02rem;font-weight:800;color:var(--ink);line-height:1.55;word-break:keep-all;}
-  .review-desc{margin-top:.4rem;font-size:.92rem;font-weight:600;color:var(--ink-soft);line-height:1.6;word-break:keep-all;}
-  .review-desc .nv{color:#057A3A;font-weight:800;white-space:nowrap;}
-  .review-desc .gg{color:#1A73E8;font-weight:800;white-space:nowrap;}
-  .review-card .go{margin-top:.55rem;}
-  .go-nv{justify-content:flex-start;gap:.65rem;background:#057A3A;color:#fff;border:2px solid #04572B;padding:.55rem .7rem;text-align:left;box-shadow:0 3px 0 #03582A;}
-  .go-gg{justify-content:flex-start;gap:.65rem;background:#fff;color:#202124;border:2px solid #DADCE0;padding:.55rem .7rem;text-align:left;box-shadow:0 3px 0 #BDC1C6;}
-  .go-badge{flex:none;width:2.2rem;height:2.2rem;border-radius:12px;display:grid;place-items:center;font-family:"Jua",sans-serif;font-size:1.3rem;line-height:1;background:#fff;color:#057A3A;}
-  .go-gg .go-badge{background:#fff;border:2px solid #E1E3E6;color:#1A73E8;}
-  .go-txt{flex:1;min-width:0;display:flex;flex-direction:column;}
-  .go-txt b{font-size:1.04rem;font-weight:800;line-height:1.25;letter-spacing:-.01em;word-break:keep-all;}
-  .go-txt small{font-size:.82rem;font-weight:700;line-height:1.3;word-break:keep-all;}
-  .go-gg .go-txt small{color:#5F6368;}
-  .wait-chip{flex:none;font-size:.76rem;font-weight:800;border-radius:999px;padding:.32em .65em;white-space:nowrap;line-height:1.2;}
-  .go-nv .wait-chip{color:#04572B;background:#fff;}
-  .go-gg .wait-chip{color:#5F6368;background:#F1F3F4;border:1.5px solid #BDC1C6;}
-
-  /* ── 7. 푸터 ──────────────────────────────────────────── */
-  .foot{margin-top:2.2rem;padding:1.25rem 0 calc(1.5rem + env(safe-area-inset-bottom));background:#F6E8CC;border-top:1px solid #E6D0A5;text-align:center;}
-  .foot-note{margin:0;font-size:.85rem;font-weight:700;color:#3D2B1E;line-height:1.65;word-break:keep-all;}
-  .foot-note span{white-space:nowrap;}
-  .foot-note span.foot-preview{display:inline-block;margin-top:.35rem;color:var(--red-deep);white-space:normal;line-height:1.5;}
-
-  /* ── 라이트박스 ───────────────────────────────────────── */
-  .lightbox{position:fixed;inset:0;z-index:140;background:rgba(24,14,4,.94);display:none;flex-direction:column;align-items:center;justify-content:center;padding:1rem;gap:.7rem;}
-  .lightbox.on{display:flex;}
-  .lightbox img{max-width:100%;max-height:76vh;border-radius:14px;object-fit:contain;}
-  .lightbox p{color:#FFF4DF;font-size:.9rem;font-weight:700;text-align:center;word-break:keep-all;}
-  .lightbox button{appearance:none;border:1px solid rgba(255,255,255,.4);background:rgba(255,255,255,.12);color:#fff;font-weight:800;font-size:.95rem;border-radius:999px;padding:.5em 1.5em;min-height:48px;cursor:pointer;}
-
-  /* ── 하단 고정 바 ─────────────────────────────────────── */
-  .dock{
-    position:fixed;left:0;right:0;bottom:0;z-index:60;display:flex;gap:.3rem;
-    padding:.5rem .4rem calc(.5rem + env(safe-area-inset-bottom));
-    background:rgba(251,244,230,.97);border-top:1px solid var(--line);
-    backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+  /* ── 토스트 ── */
+  .toast{
+    position:fixed;left:50%;bottom:calc(1.5rem + env(safe-area-inset-bottom));transform:translate(-50%,12px);
+    max-width:calc(100vw - 2rem);width:max-content;background:rgba(42,28,18,.96);color:#FFF4DF;
+    font-size:.92rem;font-weight:800;line-height:1.45;padding:.75em 1.05em;border-radius:16px;text-align:center;
+    box-shadow:0 10px 26px rgba(0,0,0,.28);z-index:90;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;word-break:keep-all;
   }
-  .dock a{
-    flex:1 1 0;min-width:0;display:inline-flex;align-items:center;justify-content:center;
-    text-decoration:none;font-weight:800;font-size:.8rem;border-radius:14px;min-height:48px;
-    padding:.3em .1em;white-space:nowrap;line-height:1.1;
-  }
-  .d-call{background:var(--ink);color:var(--ochre-bright);}
-  .d-etc{background:var(--ochre-mist);color:var(--ink);border:1px solid var(--line);}
+  .toast.on{opacity:1;transform:translate(-50%,0);}
 
-  /* ── 넓은 화면 ───────────────────────────────────────── */
-  @media (min-width:760px){
-    .slide{width:34%;max-width:none;}
-    .slides{overflow-x:visible;flex-wrap:wrap;}
-    .slides .slide{flex:1 1 30%;width:auto;}
-    .sec-head .note{display:none;}
+  /* ── 사장님 번호 시트 ── */
+  .sheet-wrap{position:fixed;inset:0;z-index:70;display:flex;align-items:flex-end;justify-content:center;}
+  .sheet-backdrop{position:absolute;inset:0;background:rgba(30,20,12,.55);opacity:0;transition:opacity .2s;}
+  .sheet{
+    position:relative;width:100%;max-width:520px;background:#FFFDF7;border-radius:26px 26px 0 0;
+    padding:1.05rem 1.1rem calc(1.05rem + env(safe-area-inset-bottom));box-shadow:0 -10px 40px rgba(0,0,0,.3);
+    transform:translateY(24px);opacity:0;transition:transform .22s,opacity .22s;
   }
+  .sheet-wrap.on .sheet-backdrop{opacity:1;}
+  .sheet-wrap.on .sheet{transform:none;opacity:1;}
+  .sheet-grip{width:46px;height:5px;border-radius:99px;background:#D9C3A0;margin:0 auto .55rem;}
+  .sheet-x{position:absolute;top:.6rem;right:.7rem;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:#fff;font-size:1.4rem;line-height:1;cursor:pointer;color:var(--ink-soft);}
+  .sheet-seal{width:3rem;height:3rem;margin:0 auto .4rem;border-radius:50%;background:var(--red);color:#fff;font-family:"Jua",sans-serif;font-size:1.6rem;display:grid;place-items:center;box-shadow:inset 0 0 0 3px rgba(255,255,255,.3);transform:rotate(-6deg);line-height:1;}
+  .sheet h3{text-align:center;font-size:1.32rem;color:var(--ink);}
+  .sheet-hint{margin-top:.35rem;text-align:center;font-size:.9rem;font-weight:700;color:var(--ink-soft);line-height:1.5;word-break:keep-all;}
+  .pin-row{display:flex;justify-content:center;gap:.55rem;margin-top:.9rem;}
+  .pin{
+    width:3.05rem;height:3.5rem;text-align:center;font-size:1.7rem;font-weight:900;font-family:inherit;
+    border:2px solid #DDBB84;border-radius:14px;background:#fff;color:var(--ink);padding:0;caret-color:var(--red);
+  }
+  .pin:focus{outline:none;border-color:var(--red);box-shadow:0 0 0 3px rgba(178,59,43,.18);}
+  .pin.filled{background:#FFF4E2;}
+  .pin-row.shake{animation:shake .3s;}
+  @keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+  .pin-err{min-height:1.4em;margin-top:.5rem;text-align:center;font-size:.88rem;font-weight:800;color:var(--red-deep);line-height:1.4;word-break:keep-all;}
+  .pin-ok{width:100%;min-height:58px;border:0;border-radius:16px;background:var(--red);color:#fff;font-family:"Jua",sans-serif;font-size:1.2rem;cursor:pointer;box-shadow:0 4px 0 #6d1f15;margin-top:.15rem;}
+  .pin-ok:active{transform:translateY(2px);}
+  .pin-cancel{width:100%;min-height:48px;margin-top:.45rem;border:0;background:none;color:var(--ink-soft);font-weight:800;font-size:.95rem;cursor:pointer;text-decoration:underline;}
 
-  /* ── 큰 글씨 모드 ─────────────────────────────────────── */
-  html.lg .badge{font-size:.74rem;}
-  html.lg .hero h1{font-size:1.64rem;}
-  html.lg .lead{font-size:.9rem;}
-  html.lg .brush-card{gap:.5rem;padding:.5rem .6rem;}
-  html.lg .brush-card .brush-img{height:2.5rem;}
-  html.lg .brush-card .seal-img{height:1.45rem;}
-  html.lg .brush-card .brush-msg{font-size:.88rem;}
-  html.lg .cta a{font-size:.86rem;}
-  html.lg .info-row{gap:.55rem;}
-  html.lg .info-row dt{flex-basis:4rem;font-size:.82rem;}
-  html.lg .tel{font-size:1rem;}
-  html.lg .map-btns a{font-size:.76rem;}
-  html.lg .dock a{font-size:.68rem;letter-spacing:-.02em;}
-  html.lg .intro-head h2,html.lg .sec-head h2,html.lg .svc-banner h2{font-size:1.28rem;}
-  html.lg .voice-btn{font-size:1.02rem;}
-  html.lg .voice-note{font-size:.8rem;}
-  html.lg .intro-script summary{font-size:.82rem;}
-  html.lg .intro-script .script-body p{font-size:.82rem;}
-  html.lg .svc-banner p{font-size:.8rem;}
-  html.lg .go-gold{font-size:1rem;letter-spacing:-.02em;white-space:normal;}
-  html.lg .go-share{font-size:.98rem;}
-  html.lg .go-wait{font-size:.94rem;}
-  html.lg .go-nv,html.lg .go-gg{padding:.5rem .55rem;gap:.5rem;}
-  html.lg .go-badge{width:1.9rem;height:1.9rem;font-size:1.1rem;}
-  html.lg .go-txt b{font-size:.94rem;}
-  html.lg .go-txt small{font-size:.72rem;}
-  html.lg .wait-chip{font-size:.64rem;padding:.28em .5em;}
-  html.lg .more-btn{font-size:1rem;}
-  html.lg ul.rows li{font-size:.94rem;}
-  html.lg ul.rows.big li{font-size:1rem;}
-  html.lg ul.rows.big .won{font-size:1.02rem;}
-  html.lg ul.rows .sizes{font-size:.86rem;}
-  html.lg .slide .cap{font-size:.78rem;}
-  @media (max-width:340px){
-    html.lg .hero h1{font-size:1.46rem;}
-    html.lg .tel{font-size:.86rem;}
-    html.lg .dock a{font-size:.62rem;}
-    .dock a{font-size:.74rem;}
-    .map-btns a{font-size:.82rem;}
-    html.lg .map-btns a{font-size:.7rem;}
+  @media (prefers-reduced-motion: reduce){
+    *,*::before,*::after{animation-duration:.01ms !important;animation-iteration-count:1 !important;transition-duration:.01ms !important;}
+    html{scroll-behavior:auto;}
   }
-
-  /* ── 정식 공개판 추가: 대표 음식 3선 · 메뉴판 사진 버튼 · 후기 화살표 · 푸터 링크 ── */
-  .foods{display:flex;flex-direction:column;gap:1.05rem;}
-  .food-card{background:#fff;border:1px solid var(--line);border-radius:24px;overflow:hidden;box-shadow:var(--shadow);}
-  .food-photo{position:relative;display:block;width:100%;padding:0;border:0;background:#EFE0C2;appearance:none;cursor:pointer;text-align:left;}
-  .food-photo .ph{display:block;width:100%;overflow:hidden;aspect-ratio:3/2;}
-  .food-photo.tall .ph{aspect-ratio:3/4;}
-  .food-photo img{width:100%;height:100%;object-fit:cover;object-position:center;display:block;}
-  .food-photo .ph-tag{position:absolute;right:.6rem;bottom:.6rem;background:rgba(42,28,18,.8);color:#FFF4DF;font-size:.76rem;font-weight:800;padding:.28em .7em;border-radius:999px;line-height:1.2;pointer-events:none;}
-  .food-photo .food-no{position:absolute;left:.65rem;top:.65rem;background:rgba(139,42,30,.95);color:#FFF3E8;font-family:"Jua",sans-serif;font-size:.92rem;padding:.26em .72em;border-radius:999px;line-height:1.25;letter-spacing:.01em;}
-  .food-body{padding:.9rem .95rem 1rem;}
-  .food-head{display:flex;align-items:baseline;justify-content:space-between;gap:.5rem;flex-wrap:wrap;}
-  .food-name{font-family:"Jua",sans-serif;font-size:1.55rem;color:var(--red-deep);line-height:1.25;}
-  .food-desc{margin-top:.3rem;font-size:.99rem;font-weight:700;color:#3D2B1E;line-height:1.65;word-break:keep-all;}
-  .food-desc b{color:var(--ochre-deep);font-weight:900;}
-  .food-tags{display:flex;flex-wrap:wrap;gap:.35rem;margin-top:.6rem;}
-  .food-tags span{display:inline-block;background:var(--ochre-mist);border:1px solid var(--line);color:var(--ochre-deep);font-size:.8rem;font-weight:800;border-radius:999px;padding:.22em .7em;line-height:1.4;white-space:nowrap;}
-  .menu-photo-btn{display:flex;align-items:center;gap:.7rem;width:100%;margin-top:.95rem;padding:.55rem .65rem;appearance:none;cursor:pointer;text-align:left;background:var(--ochre-mist);border:1.5px solid var(--line);border-radius:16px;}
-  .menu-photo-btn:active{transform:translateY(2px);}
-  .mpb-img{flex:none;width:4.6rem;height:3.45rem;border-radius:10px;overflow:hidden;background:#EFE0C2;}
-  .mpb-img img{width:100%;height:100%;object-fit:cover;display:block;}
-  .mpb-txt{flex:1;min-width:0;display:flex;flex-direction:column;line-height:1.35;}
-  .mpb-txt b{font-size:.98rem;font-weight:800;color:var(--ochre-deep);word-break:keep-all;}
-  .mpb-txt small{font-size:.8rem;font-weight:700;color:var(--ink-faint);word-break:keep-all;}
-  .mpb-arrow{flex:none;font-size:.8rem;color:var(--ochre-deep);font-weight:900;}
-  .slides{align-items:flex-start;}
-  .slide.tall img{object-position:50% 30%;}
-  .slide.ext img{object-position:50% 56%;}
-  .go-arrow{margin-left:auto;font-weight:900;font-size:1.15rem;line-height:1;flex:none;padding-left:.3rem;}
-  .foot-link{margin-top:.5rem;font-size:.88rem;font-weight:800;}
-  .foot-link a{color:var(--ochre-deep);text-decoration:none;}
-
-  /* ── 1.6 15초 음식 영상 (이 화면에서 바로 재생 · 유튜브로 안 넘어감) ── */
-  .vfilm{
-    margin-top:1rem;padding:1.05rem .9rem 1rem;
-    background:linear-gradient(180deg,#FFFDF6 0%,#FBF0DA 100%);
-    border:1px solid var(--line);border-radius:24px;box-shadow:var(--shadow);
-  }
-  .vfilm-head{display:flex;align-items:center;gap:.5rem;}
-  .vfilm-head .bar{width:.32rem;height:1.2em;border-radius:4px;background:var(--ochre);flex:none;}
-  .vfilm-head h2{font-size:1.34rem;color:var(--ochre-deep);}
-  .vfilm-head h2 em{font-style:normal;color:var(--red);}
-  .vfilm-stage{display:flex;justify-content:center;margin-top:.75rem;}
-  .vfilm video{
-    display:block;width:100%;max-width:280px;aspect-ratio:9/16;height:auto;
-    background:#1C130C;border:2px solid #D9B67C;border-radius:18px;
-    box-shadow:0 12px 26px rgba(42,28,18,.24);object-fit:cover;
-  }
-  html.lg .vfilm video{max-width:312px;}
-  .vfilm-note{margin-top:.6rem;font-size:.87rem;font-weight:700;color:var(--ink-faint);line-height:1.55;text-align:center;word-break:keep-all;}
-  .vfilm-note b{color:var(--ochre-deep);font-weight:800;}
-  .foot-yt{margin-top:.45rem;font-size:.76rem;font-weight:700;line-height:1.4;}
-  .foot-yt a{color:var(--ink-faint);text-decoration:none;border-bottom:1px dotted #B99B6F;}
 </style>
 </head>
 <body>
 <div class="accent" aria-hidden="true"></div>
 
-<!-- ── 1. 상단 헤더 ─────────────────────────────────── -->
-<header class="hero">
-  <div class="wrap">
-    <div class="hero-top">
-      <span class="badge"><span class="pin" aria-hidden="true"></span>대구 태전동 · 2019년부터 한자리</span>
-      <button class="bigbtn" id="bigText" type="button" aria-pressed="false" aria-controls="page" aria-label="글씨 크게 보기">가+</button>
-    </div>
-    <h1>원조 고향맛 <span class="pot">뚝배기</span></h1>
-    <p class="lead"><span>2019년부터 한자리</span> <i>·</i> <span>집밥 같은 뚝배기 한 상</span></p>
-    <div class="brush-card">
-      <img class="brush-img" src="calligraphy_on.png" alt="안진경체 붓글씨 溫 (따뜻할 온)" width="424" height="420">
-      <img class="seal-img" src="seal.png" alt="翠山 낙관" width="356" height="320">
-      <p class="brush-msg">따뜻한 한 그릇,<br>고향의 맛</p>
-    </div>
-    <div class="cta">
-      <a class="btn-call" href="tel:01033537774" aria-label="원조 고향맛 뚝배기 전화 걸기 010-3353-7774">📞 전화 걸기</a>
-      <a class="btn-map" href="https://m.place.naver.com/restaurant/2096615168/home" target="_blank" rel="noopener" aria-label="네이버 플레이스에서 원조 고향맛 뚝배기 보기 (새 창 열림)">📍 길찾기</a>
-    </div>
-    <button class="hero-photo" type="button" data-src="sign.jpg" data-cap="원조 고향맛 뚝배기 간판 — 대구 북구 칠곡중앙대로77길 6-11, 1층 (실제 사진)">
-      <span class="ph"><img src="sign.jpg" alt="원조 고향맛 뚝배기 간판과 미주구리·내장탕·떡만두국·과메기 현수막, 가게 출입문 (실제 사진)" width="1093" height="820" fetchpriority="high"></span>
-      <span class="ph-tag">탭하면 크게</span>
-    </button>
-    <p class="hero-cap">대구 북구 칠곡중앙대로77길 6-11, 1층 (태전1동) · 오전 10시 ~ 오후 10시</p>
-  </div>
-</header>
+<main id="app">
 
-<main id="page">
-
-  <!-- ── 1.5 1분 가게 소개 (음성) ───────────────────────── -->
-  <section class="wrap" id="intro" aria-labelledby="introTitle">
-    <div class="intro">
-      <div class="intro-head">
-        <span class="bar" aria-hidden="true"></span>
-        <h2 id="introTitle">🔊 1분 <em>가게 소개</em></h2>
+  <!-- ══════════ 첫 화면 ══════════ -->
+  <section class="view" id="view-home" aria-label="원조 고향맛 뚝배기 안내 첫 화면">
+    <div class="wrap home">
+      <div class="banner">
+        <img class="banner-photo" src="food_urgeoji.jpg" width="1200" height="798" alt="보글보글 끓는 우거지뼈찜과 공기밥·반찬 (실제 사진)" fetchpriority="high">
+        <span class="banner-tag">실제 사진</span>
+        <img class="banner-sign" src="sign.jpg" width="1093" height="820" alt="원조 고향맛 뚝배기 간판 (실제 사진)">
       </div>
-      <button class="voice-btn" id="voiceBtn" type="button" aria-pressed="false" aria-label="원조 고향맛 뚝배기 1분 가게 소개 말로 듣기">
-        <span class="v-ico" id="voiceIco" aria-hidden="true">🔊</span>
-        <span id="voiceTxt">1분 가게 소개 듣기</span>
-        <span class="v-bar" aria-hidden="true"><i></i><i></i><i></i></span>
-      </button>
-      <div class="voice-track" aria-hidden="true"><span id="voiceFill"></span></div>
-      <p class="voice-note" id="voiceNote" aria-live="polite">버튼을 누르면 바로 들려요</p>
-      <audio id="introAudio" src="intro_gohyang.mp3" preload="metadata"></audio>
-      <details class="intro-script">
-        <summary><span>📝 소개 내용 글로 보기</span><span class="chev" aria-hidden="true">▼</span></summary>
-        <div class="script-body">
-          <p>안녕하세요, 원조 고향맛 뚝배기입니다. 대구 북구 칠곡중앙대로77길 6-11, 1층, 태전동에 있는 가게예요.</p>
-          <p>2019년부터 같은 자리에서 집밥 같은 뚝배기 한 상을 차려 왔습니다.</p>
-          <p>대표 음식은 세 가지예요. 보글보글 끓는 냄비째 나오는 우거지뼈찜, 매콤달콤한 오삼불고기, 따끈한 밥도둑 두부조림입니다.</p>
-          <p>오전 10시부터 오후 10시까지 문을 열고, 궁금한 점은 전화로 편하게 물어보세요. 010-3353-7774.</p>
-          <p>따뜻한 한 그릇, 고향의 맛으로 모시겠습니다. 원조 고향맛 뚝배기였습니다.</p>
-        </div>
-      </details>
-    </div>
-  </section>
-
-  <!-- ── 1.6 15초 음식 영상 (페이지 안에서 바로 재생 · 유튜브로 이탈 없음) ── -->
-  <section class="wrap" id="film" aria-labelledby="filmTitle">
-    <div class="vfilm">
-      <div class="vfilm-head">
-        <span class="bar" aria-hidden="true"></span>
-        <h2 id="filmTitle">🎬 15초 <em>음식 영상 보기</em></h2>
+      <p class="eyebrow">대구 태전동 · 푸른산 「상권이」 안내</p>
+      <h1>원조 고향맛 뚝배기</h1>
+      <div class="brush">
+        <img class="cal" src="calligraphy_on.png" width="424" height="420" alt="붓글씨 溫 (따뜻할 온)">
+        <img class="seal" src="seal.png" width="356" height="320" alt="翠山 낙관">
+        <span>따뜻한 한 그릇, 고향의 맛</span>
       </div>
-      <div class="vfilm-stage">
-        <video id="gohyangFilm" controls playsinline webkit-playsinline preload="metadata" poster="gohyang_shorts_poster.jpg" width="720" height="1280" aria-label="원조 고향맛 뚝배기 15초 음식 영상 — 보글보글 우거지뼈찜, 오삼불고기, 두부조림, 가게 간판">
-          <source src="gohyang_shorts.mp4" type="video/mp4">
-          이 브라우저에서는 영상이 재생되지 않습니다.
-        </video>
-      </div>
-      <p class="vfilm-note"><b>이 화면에서 바로 재생됩니다</b> · 끝나면 아래 설문·리뷰도 바로 눌러 주세요</p>
-    </div>
-  </section>
 
-  <!-- ── 2. 대표 음식 3선 (실사 사진) ───────────────────── -->
-  <section class="wrap sec" id="foods" aria-labelledby="foodsTitle">
-    <div class="sec-head">
-      <span class="bar" aria-hidden="true"></span><h2 id="foodsTitle">대표 음식 3선</h2>
-      <span class="note">실제 사진 · 탭하면 크게</span>
-    </div>
-    <div class="foods">
-
-      <article class="food-card">
-        <button class="food-photo" type="button" data-src="food_urgeoji.jpg" data-cap="우거지뼈찜 — 끓는 냄비째 나오는 돼지뼈찜과 공기밥·반찬 (실제 사진)">
-          <span class="ph"><img src="food_urgeoji.jpg" alt="식탁 버너 위 검은 냄비에 깻잎·들깨·감자·돼지뼈를 가득 담아 김이 나는 우거지뼈찜과 공기밥·반찬 (실제 사진)" width="1200" height="798"></span>
-          <span class="food-no">대표 ①</span>
-          <span class="ph-tag">탭하면 크게</span>
+      <div class="bigbtns">
+        <button type="button" class="bigbtn story" data-go="story" aria-label="가게 이야기 — 1분 소개와 15초 영상">
+          <span class="ico" aria-hidden="true">🍲</span>
+          <span class="txt"><b>가게 이야기</b><small>1분 소개 · 15초 영상</small></span>
+          <span class="chev" aria-hidden="true">›</span>
         </button>
-        <div class="food-body">
-          <div class="food-head">
-            <h3 class="food-name">우거지뼈찜</h3>
-          </div>
-          <p class="food-desc">돼지뼈를 <b>우거지·깻잎·들깨·감자</b>와 함께 푹 끓여 낸 집밥 같은 한 상. 상에 오를 때까지 <b>보글보글 끓는 냄비째</b> 나와요. 공기밥과 반찬까지 든든합니다.</p>
-          <div class="food-tags"><span>끓는 냄비째</span><span>깻잎·들깨 향</span><span>공기밥·반찬 함께</span><span>메뉴판 뼈찜 소 40,000원~</span></div>
-        </div>
-      </article>
-
-      <article class="food-card">
-        <button class="food-photo tall" type="button" data-src="food_osam.jpg" data-cap="오삼불고기 — 통깨와 청양고추를 올린 매콤한 오징어·삼겹살 볶음 (실제 사진)">
-          <span class="ph"><img src="food_osam.jpg" alt="검은 팬에 담긴 매콤한 빨간 오삼불고기 — 오징어와 삼겹살, 양파, 통깨와 청양고추 (실제 사진)" width="1000" height="1333" loading="lazy"></span>
-          <span class="food-no">대표 ②</span>
-          <span class="ph-tag">탭하면 크게</span>
+        <button type="button" class="bigbtn survey" data-go="survey" aria-label="10초 설문·리뷰 — 설문과 네이버·구글 후기">
+          <span class="ico" aria-hidden="true">📝</span>
+          <span class="txt"><b>10초 설문·리뷰</b><small>설문 · 네이버·구글 후기</small></span>
+          <span class="chev" aria-hidden="true">›</span>
         </button>
-        <div class="food-body">
-          <div class="food-head">
-            <h3 class="food-name">오삼불고기</h3>
-          </div>
-          <p class="food-desc">쫄깃한 오징어와 고소한 삼겹살(오삼)을 매콤달콤한 양념에 볶아 낸 팬 요리. <b>통깨와 청양고추</b>로 향긋하고 칼칼하게 마무리합니다.</p>
-          <div class="food-tags"><span>오징어 + 삼겹살</span><span>매콤달콤</span><span>통깨·청양고추</span><span>40,000원</span></div>
-        </div>
-      </article>
-
-      <article class="food-card">
-        <button class="food-photo tall" type="button" data-src="food_dubu.jpg" data-cap="두부조림 — 가스불 위 보글보글 끓는 매콤한 두부조림 (실제 사진)">
-          <span class="ph"><img src="food_dubu.jpg" alt="가스불 위 냄비에서 보글보글 끓는 붉은 양념 두부조림 — 도톰한 두부와 대파·건새우 (실제 사진)" width="1000" height="1333" loading="lazy"></span>
-          <span class="food-no">대표 ③</span>
-          <span class="ph-tag">탭하면 크게</span>
+        <button type="button" class="bigbtn stamp" data-go="stamp" aria-label="10칸 도장판 — 단골 도장, 사장님 서비스 제공 시범 운영">
+          <span class="ico" aria-hidden="true">🎟️</span>
+          <span class="txt"><b>10칸 도장판</b><small>단골 도장 · 사장님 서비스 제공 (시범 운영)</small></span>
+          <span class="chev" aria-hidden="true">›</span>
         </button>
-        <div class="food-body">
-          <div class="food-head">
-            <h3 class="food-name">두부조림</h3>
+      </div>
+
+      <div class="aux">
+        <button type="button" class="auxbtn" id="shareBtn">📤 친구에게 공유</button>
+        <button type="button" class="auxbtn" id="hashBtn"># 해시태그 복사</button>
+      </div>
+
+      <footer class="home-foot">
+        <p>대구 북구 칠곡중앙대로77길 6-11, 1층<br>오전 10시 ~ 오후 10시 · <a href="tel:01033537774">010-3353-7774</a></p>
+      </footer>
+    </div>
+  </section>
+
+  <!-- ══════════ 1. 가게 이야기 ══════════ -->
+  <section class="view" id="view-story" hidden aria-label="가게 이야기">
+    <div class="topbar">
+      <div class="topbar-in">
+        <button type="button" class="backbtn" data-back aria-label="뒤로 가기">‹ 뒤로</button>
+        <h2>🍲 가게 이야기</h2>
+        <span class="backbtn back-ghost" aria-hidden="true">‹ 뒤로</span>
+      </div>
+    </div>
+    <div class="wrap view-body">
+
+      <!-- 1분 가게 소개 (음성) -->
+      <section class="card" aria-labelledby="introTitle">
+        <h3 class="card-h" id="introTitle">🔊 1분 가게 소개</h3>
+        <button class="voice-btn" id="voiceBtn" type="button" aria-pressed="false" aria-label="원조 고향맛 뚝배기 1분 가게 소개 말로 듣기">
+          <span class="v-ico" id="voiceIco" aria-hidden="true">🔊</span>
+          <span id="voiceTxt">1분 가게 소개 듣기</span>
+          <span class="v-bar" aria-hidden="true"><i></i><i></i><i></i></span>
+        </button>
+        <div class="voice-track" aria-hidden="true"><span id="voiceFill"></span></div>
+        <p class="voice-note" id="voiceNote" aria-live="polite">버튼을 누르면 바로 들려요</p>
+        <audio id="introAudio" src="intro_gohyang.mp3" preload="metadata"></audio>
+        <details class="script">
+          <summary><span>📝 소개 내용 글로 보기</span><span class="chev" aria-hidden="true">▼</span></summary>
+          <div class="script-body">
+            <p>안녕하세요, 원조 고향맛 뚝배기입니다. 대구 북구 칠곡중앙대로77길 6-11, 1층, 태전동에 있는 가게예요.</p>
+            <p>2019년부터 같은 자리에서 집밥 같은 뚝배기 한 상을 차려 왔습니다.</p>
+            <p>대표 음식은 세 가지예요. 보글보글 끓는 냄비째 나오는 우거지뼈찜, 매콤달콤한 오삼불고기, 따끈한 밥도둑 두부조림입니다.</p>
+            <p>오전 10시부터 오후 10시까지 문을 열고, 궁금한 점은 전화로 편하게 물어보세요. 010-3353-7774.</p>
+            <p>따뜻한 한 그릇, 고향의 맛으로 모시겠습니다. 원조 고향맛 뚝배기였습니다.</p>
           </div>
-          <p class="food-desc">도톰한 두부를 매콤한 양념에 조려 <b>대파·건새우</b>를 넉넉히 올린 밥도둑. 가스불 위에서 <b>보글보글</b> 끓여 내어 국물까지 밥에 비벼 먹기 좋아요.</p>
-          <div class="food-tags"><span>밥도둑</span><span>보글보글</span><span>대파·건새우</span><span>30,000원</span></div>
+        </details>
+      </section>
+
+      <!-- 15초 음식 영상 (페이지 안에서 바로 재생 · 유튜브로 이탈 없음) -->
+      <section class="card" aria-labelledby="filmTitle">
+        <h3 class="card-h" id="filmTitle">🎬 15초 음식 영상</h3>
+        <div class="film-stage">
+          <video id="gohyangFilm" controls playsinline webkit-playsinline preload="metadata" poster="gohyang_shorts_poster.jpg" width="720" height="1280" aria-label="원조 고향맛 뚝배기 15초 음식 영상 — 보글보글 우거지뼈찜, 오삼불고기, 두부조림, 가게 간판">
+            <source src="gohyang_shorts.mp4" type="video/mp4">
+            이 브라우저에서는 영상이 재생되지 않습니다.
+          </video>
         </div>
-      </article>
+        <p class="film-note"><b>이 화면에서 바로 재생됩니다</b> · 유튜브로 나가지 않아요</p>
+      </section>
 
-    </div>
-    <p class="fine">세 가지 모두 2026년 12월 가게에서 직접 촬영한 실제 음식 사진입니다. 사진을 누르면 크게 볼 수 있어요.</p>
-  </section>
+      <!-- 대표 메뉴 -->
+      <section class="card" aria-labelledby="menuTitle">
+        <h3 class="card-h" id="menuTitle">🍲 대표 메뉴</h3>
 
-  <!-- ── 3. 메뉴 (대표 메뉴 + 전체 메뉴 펼치기) ─────────── -->
-  <section class="wrap sec" id="menu" aria-labelledby="menuTitle">
-    <div class="sec-head">
-      <span class="bar" aria-hidden="true"></span><h2 id="menuTitle">메뉴</h2>
-      <span class="note">가격은 메뉴판 실사 기준</span>
-    </div>
-    <div class="card">
-
-      <div class="menu-group">
-        <h3>든든한 한 끼 <small>낮 식사 · 1인 1메뉴</small></h3>
-        <ul class="rows big">
-          <li><span class="name">뼈해장국</span><span class="dots" aria-hidden="true"></span><span class="won">10,000원</span></li>
-          <li><span class="name">소고기국밥</span><span class="dots" aria-hidden="true"></span><span class="won">10,000원</span></li>
-          <li><span class="name">제육정식</span><span class="dots" aria-hidden="true"></span><span class="won">10,000원</span></li>
-          <li><span class="name">고등어정식</span><span class="dots" aria-hidden="true"></span><span class="won">10,000원</span></li>
-        </ul>
-      </div>
-
-      <div class="menu-group">
-        <h3>대표 안주 <small>저녁 · 술안주</small></h3>
-        <ul class="rows big">
-          <li><span class="name">오삼불고기</span><span class="dots" aria-hidden="true"></span><span class="won">40,000원</span></li>
-          <li><span class="name">두부조림</span><span class="dots" aria-hidden="true"></span><span class="won">30,000원</span></li>
-          <li><span class="name">과메기</span><span class="dots" aria-hidden="true"></span><span class="won">30,000원</span></li>
-          <li><span class="name">미주구리무침</span><span class="dots" aria-hidden="true"></span><span class="won">25,000원</span></li>
-        </ul>
-      </div>
-
-      <button class="more-btn" id="moreBtn" type="button" aria-expanded="false" aria-controls="fullMenu">
-        <span id="moreLabel">전체 메뉴 펼치기</span><span class="chev" aria-hidden="true">▼</span>
-      </button>
-
-      <div id="fullMenu" hidden>
-        <div class="menu-group">
-          <h3>든든한 한 끼 <small>식사</small></h3>
-          <ul class="rows">
-            <li><span class="name">소고기국밥</span><span class="dots" aria-hidden="true"></span><span class="won">10,000원</span></li>
-            <li><span class="name">제육정식</span><span class="dots" aria-hidden="true"></span><span class="won">10,000원</span></li>
-            <li><span class="name">고등어정식</span><span class="dots" aria-hidden="true"></span><span class="won">10,000원</span></li>
-            <li><span class="name">고등어조림</span><span class="dots" aria-hidden="true"></span><span class="won">10,000원</span></li>
-            <li><span class="name">육개장</span><span class="dots" aria-hidden="true"></span><span class="won">10,000원</span></li>
-            <li><span class="name">뚝불</span><span class="dots" aria-hidden="true"></span><span class="won">10,000원</span></li>
-            <li><span class="name">뼈해장국</span><span class="dots" aria-hidden="true"></span><span class="won">10,000원</span></li>
-            <li><span class="name">선지국</span><span class="dots" aria-hidden="true"></span><span class="won">9,000원</span></li>
-            <li><span class="name">김치찌개</span><span class="dots" aria-hidden="true"></span><span class="won">9,000원</span></li>
-            <li><span class="name">순두부찌개</span><span class="dots" aria-hidden="true"></span><span class="won">9,000원</span></li>
-            <li><span class="name">청국장</span><span class="dots" aria-hidden="true"></span><span class="won">9,000원</span></li>
-            <li><span class="name">된장찌개</span><span class="dots" aria-hidden="true"></span><span class="won">9,000원</span></li>
-            <li><span class="name">내장탕</span><span class="dots" aria-hidden="true"></span><span class="won">12,000원</span></li>
-            <li><span class="name">갈치조림</span><span class="dots" aria-hidden="true"></span><span class="won">14,000원</span></li>
-          </ul>
+        <div class="mrow">
+          <img src="food_urgeoji.jpg" width="1200" height="798" alt="보글보글 끓는 우거지뼈찜과 공기밥·반찬 (실제 사진)" loading="lazy">
+          <div class="m-info">
+            <p class="m-name">우거지뼈찜 <span class="m-price">뼈찜 소 40,000원~</span></p>
+            <p class="m-desc">돼지뼈를 우거지·깻잎·들깨와 푹 끓여 낸 집밥 한 상. 보글보글 끓는 냄비째 나와요.</p>
+          </div>
+        </div>
+        <div class="mrow">
+          <img src="food_osam.jpg" width="1000" height="1333" alt="매콤한 빨간 오삼불고기 — 오징어와 삼겹살, 통깨와 청양고추 (실제 사진)" loading="lazy">
+          <div class="m-info">
+            <p class="m-name">오삼불고기 <span class="m-price">40,000원</span></p>
+            <p class="m-desc">쫄깃한 오징어와 고소한 삼겹살을 매콤달콤하게 볶아 낸 팬 요리.</p>
+          </div>
+        </div>
+        <div class="mrow">
+          <img src="food_dubu.jpg" width="1000" height="1333" alt="가스불 위 냄비에서 보글보글 끓는 매콤한 두부조림 (실제 사진)" loading="lazy">
+          <div class="m-info">
+            <p class="m-name">두부조림 <span class="m-price">30,000원</span></p>
+            <p class="m-desc">도톰한 두부를 매콤한 양념에 조려 대파·건새우를 올린 밥도둑.</p>
+          </div>
         </div>
 
-        <div class="menu-group">
-          <h3>안주 · 전골 <small>저녁 · 술안주</small></h3>
-          <ul class="rows">
-            <li><span class="name">오삼불고기</span><span class="dots" aria-hidden="true"></span><span class="won">40,000원</span></li>
-            <li><span class="name">두부조림</span><span class="dots" aria-hidden="true"></span><span class="won">30,000원</span></li>
-            <li><span class="name">제육볶음</span><span class="dots" aria-hidden="true"></span><span class="won">30,000원</span></li>
-            <li><span class="name">오징어볶음</span><span class="dots" aria-hidden="true"></span><span class="won">30,000원</span></li>
-            <li><span class="name">과메기</span><span class="dots" aria-hidden="true"></span><span class="won">30,000원</span></li>
-            <li><span class="name">미주구리무침</span><span class="dots" aria-hidden="true"></span><span class="won">25,000원</span></li>
-            <li><span class="name">골뱅이무침</span><span class="dots" aria-hidden="true"></span><span class="won">20,000원</span></li>
-            <li><span class="name">동태탕</span><span class="dots" aria-hidden="true"></span><span class="won">30,000원</span></li>
-            <li><span class="name">닭도리탕</span><span class="dots" aria-hidden="true"></span><span class="won">35,000원</span></li>
-            <li class="row-sizes"><span class="name">감자탕</span><span class="sizes"><span class="sz"><small>소</small>35,000원</span><span class="sz"><small>중</small>40,000원</span><span class="sz"><small>대</small>45,000원</span></span></li>
-            <li class="row-sizes"><span class="name">뼈찜</span><span class="sizes"><span class="sz"><small>소</small>40,000원</span><span class="sz"><small>중</small>45,000원</span><span class="sz"><small>대</small>50,000원</span></span></li>
-            <li class="row-sizes"><span class="name">김치찜</span><span class="sizes"><span class="sz"><small>소</small>40,000원</span><span class="sz"><small>중</small>45,000원</span><span class="sz"><small>대</small>50,000원</span></span></li>
-          </ul>
-        </div>
+        <p class="meals"><b>든든한 한 끼 (10,000원)</b> · 뼈해장국 · 소고기국밥 · 제육정식 · 고등어정식<br>2019년부터 태전동 같은 자리에서 7년째 이어 온 집밥 같은 한 상입니다.</p>
 
-        <div class="menu-group">
-          <h3>계절 · 면류</h3>
-          <ul class="rows">
-            <li><span class="name">떡만두국</span><span class="dots" aria-hidden="true"></span><span class="won">8,000원</span></li>
-            <li><span class="name">칼국수</span><span class="dots" aria-hidden="true"></span><span class="won">8,000원</span></li>
-            <li><span class="name">콩국수</span><span class="dots" aria-hidden="true"></span><span class="won">8,000원</span></li>
-            <li><span class="name">막국수</span><span class="dots" aria-hidden="true"></span><span class="won">8,000원</span></li>
-          </ul>
-        </div>
+        <details class="fullmenu">
+          <summary><span>전체 메뉴·가격 펼쳐 보기</span><span class="chev" aria-hidden="true">▼</span></summary>
+          <div class="fm-body">
+            <div class="fm-group">
+              <h4>든든한 한 끼 <small>식사</small></h4>
+              <ul class="rows">
+                <li><span class="name">소고기국밥</span><span class="dots" aria-hidden="true"></span><span class="won">10,000원</span></li>
+                <li><span class="name">제육정식</span><span class="dots" aria-hidden="true"></span><span class="won">10,000원</span></li>
+                <li><span class="name">고등어정식</span><span class="dots" aria-hidden="true"></span><span class="won">10,000원</span></li>
+                <li><span class="name">고등어조림</span><span class="dots" aria-hidden="true"></span><span class="won">10,000원</span></li>
+                <li><span class="name">육개장</span><span class="dots" aria-hidden="true"></span><span class="won">10,000원</span></li>
+                <li><span class="name">뚝불</span><span class="dots" aria-hidden="true"></span><span class="won">10,000원</span></li>
+                <li><span class="name">뼈해장국</span><span class="dots" aria-hidden="true"></span><span class="won">10,000원</span></li>
+                <li><span class="name">선지국</span><span class="dots" aria-hidden="true"></span><span class="won">9,000원</span></li>
+                <li><span class="name">김치찌개</span><span class="dots" aria-hidden="true"></span><span class="won">9,000원</span></li>
+                <li><span class="name">순두부찌개</span><span class="dots" aria-hidden="true"></span><span class="won">9,000원</span></li>
+                <li><span class="name">청국장</span><span class="dots" aria-hidden="true"></span><span class="won">9,000원</span></li>
+                <li><span class="name">된장찌개</span><span class="dots" aria-hidden="true"></span><span class="won">9,000원</span></li>
+                <li><span class="name">내장탕</span><span class="dots" aria-hidden="true"></span><span class="won">12,000원</span></li>
+                <li><span class="name">갈치조림</span><span class="dots" aria-hidden="true"></span><span class="won">14,000원</span></li>
+              </ul>
+            </div>
+            <div class="fm-group">
+              <h4>안주 · 전골 <small>저녁 · 술안주</small></h4>
+              <ul class="rows">
+                <li><span class="name">오삼불고기</span><span class="dots" aria-hidden="true"></span><span class="won">40,000원</span></li>
+                <li><span class="name">두부조림</span><span class="dots" aria-hidden="true"></span><span class="won">30,000원</span></li>
+                <li><span class="name">제육볶음</span><span class="dots" aria-hidden="true"></span><span class="won">30,000원</span></li>
+                <li><span class="name">오징어볶음</span><span class="dots" aria-hidden="true"></span><span class="won">30,000원</span></li>
+                <li><span class="name">과메기</span><span class="dots" aria-hidden="true"></span><span class="won">30,000원</span></li>
+                <li><span class="name">미주구리무침</span><span class="dots" aria-hidden="true"></span><span class="won">25,000원</span></li>
+                <li><span class="name">골뱅이무침</span><span class="dots" aria-hidden="true"></span><span class="won">20,000원</span></li>
+                <li><span class="name">동태탕</span><span class="dots" aria-hidden="true"></span><span class="won">30,000원</span></li>
+                <li><span class="name">닭도리탕</span><span class="dots" aria-hidden="true"></span><span class="won">35,000원</span></li>
+                <li><span class="name">감자탕</span><span class="dots" aria-hidden="true"></span><span class="sizes"><span class="sz"><small>소</small>35,000원</span><span class="sz"><small>중</small>40,000원</span><span class="sz"><small>대</small>45,000원</span></span></li>
+                <li><span class="name">뼈찜</span><span class="dots" aria-hidden="true"></span><span class="sizes"><span class="sz"><small>소</small>40,000원</span><span class="sz"><small>중</small>45,000원</span><span class="sz"><small>대</small>50,000원</span></span></li>
+                <li><span class="name">김치찜</span><span class="dots" aria-hidden="true"></span><span class="sizes"><span class="sz"><small>소</small>40,000원</span><span class="sz"><small>중</small>45,000원</span><span class="sz"><small>대</small>50,000원</span></span></li>
+              </ul>
+            </div>
+            <div class="fm-group">
+              <h4>계절 · 면류</h4>
+              <ul class="rows">
+                <li><span class="name">떡만두국</span><span class="dots" aria-hidden="true"></span><span class="won">8,000원</span></li>
+                <li><span class="name">칼국수</span><span class="dots" aria-hidden="true"></span><span class="won">8,000원</span></li>
+                <li><span class="name">콩국수</span><span class="dots" aria-hidden="true"></span><span class="won">8,000원</span></li>
+                <li><span class="name">막국수</span><span class="dots" aria-hidden="true"></span><span class="won">8,000원</span></li>
+              </ul>
+            </div>
+            <div class="fm-group">
+              <h4>전 · 사리 <small>사이드</small></h4>
+              <ul class="rows">
+                <li><span class="name">부추전</span><span class="dots" aria-hidden="true"></span><span class="won">8,000원</span></li>
+                <li><span class="name">깻잎전</span><span class="dots" aria-hidden="true"></span><span class="won">8,000원</span></li>
+                <li><span class="name">감자전</span><span class="dots" aria-hidden="true"></span><span class="won">10,000원</span></li>
+                <li><span class="name">배추전</span><span class="dots" aria-hidden="true"></span><span class="won">8,000원</span></li>
+                <li><span class="name">사리</span><span class="dots" aria-hidden="true"></span><span class="won">2,000원</span></li>
+                <li><span class="name">볶음밥</span><span class="dots" aria-hidden="true"></span><span class="won">2,000원</span></li>
+              </ul>
+            </div>
+            <div class="fm-group">
+              <h4>주류</h4>
+              <ul class="rows">
+                <li><span class="name">소주</span><span class="dots" aria-hidden="true"></span><span class="won">4,000원</span></li>
+                <li><span class="name">맥주</span><span class="dots" aria-hidden="true"></span><span class="won">4,000원</span></li>
+                <li><span class="name">막걸리</span><span class="dots" aria-hidden="true"></span><span class="won">3,500원</span></li>
+              </ul>
+            </div>
+            <figure class="menu-board">
+              <img src="menu_board.jpg" width="860" height="645" alt="가게 벽면에 걸린 칠판 메뉴판 — 식사류·사리류·안주류·전류·주류 (실제 사진)" loading="lazy">
+              <figcaption>가게 벽면 칠판 메뉴판 (실제 사진)</figcaption>
+            </figure>
+          </div>
+        </details>
+        <p class="fine">가격은 2026년 12월 가게 메뉴판(칠판)·안내 포스터 실사 사진에서 확실히 읽히는 것만 옮겼습니다. 바뀐 가격은 전화(<a href="tel:01033537774">010-3353-7774</a>)로 문의해 주세요.</p>
+      </section>
 
-        <div class="menu-group">
-          <h3>전 · 사리 <small>사이드</small></h3>
-          <ul class="rows">
-            <li><span class="name">부추전</span><span class="dots" aria-hidden="true"></span><span class="won">8,000원</span></li>
-            <li><span class="name">깻잎전</span><span class="dots" aria-hidden="true"></span><span class="won">8,000원</span></li>
-            <li><span class="name">감자전</span><span class="dots" aria-hidden="true"></span><span class="won">10,000원</span></li>
-            <li><span class="name">배추전</span><span class="dots" aria-hidden="true"></span><span class="won">8,000원</span></li>
-            <li><span class="name">사리</span><span class="dots" aria-hidden="true"></span><span class="won">2,000원</span></li>
-            <li><span class="name">볶음밥</span><span class="dots" aria-hidden="true"></span><span class="won">2,000원</span></li>
-          </ul>
+      <!-- 가게 정보 · 오시는 길 -->
+      <section class="card" aria-labelledby="wayTitle">
+        <h3 class="card-h" id="wayTitle">📍 가게 정보 · 오시는 길</h3>
+        <dl class="info-dl">
+          <div class="info-row">
+            <dt>주소</dt>
+            <dd>대구 북구 칠곡중앙대로77길 6-11, 1층<small>태전1동 · 2019년 2월 문을 열어 7년째 같은 자리</small></dd>
+          </div>
+          <div class="info-row">
+            <dt>전화</dt>
+            <dd><a class="tel" href="tel:01033537774">010-3353-7774</a><small>가게 간판에 적힌 번호 · 주문·문의</small></dd>
+          </div>
+          <div class="info-row">
+            <dt>영업시간</dt>
+            <dd>오전 10시 ~ 오후 10시<small>10:00 ~ 22:00</small></dd>
+          </div>
+        </dl>
+        <div class="map-btns">
+          <a class="mb-naver" href="https://m.place.naver.com/restaurant/2096615168/home" target="_blank" rel="noopener" aria-label="네이버 플레이스에서 원조 고향맛 뚝배기 보기 (새 창 열림)">네이버지도</a>
+          <a class="mb-google" href="https://www.google.com/maps/search/?api=1&amp;query=%EC%9B%90%EC%A1%B0%20%EA%B3%A0%ED%96%A5%EB%A7%9B%20%EB%9A%9D%EB%B0%B0%EA%B8%B0%20%EB%8C%80%EA%B5%AC%20%EB%B6%81%EA%B5%AC%20%EC%B9%A0%EA%B3%A1%EC%A4%91%EC%95%99%EB%8C%80%EB%A1%9C77%EA%B8%B8%206-11" target="_blank" rel="noopener" aria-label="구글 지도에서 원조 고향맛 뚝배기 검색 (새 창 열림)">구글지도</a>
+          <a class="mb-call" href="tel:01033537774" aria-label="전화 걸기 010-3353-7774">📞 전화</a>
         </div>
+        <p class="fine">휴무일·주차 여부는 방문 전에 전화(<a href="tel:01033537774">010-3353-7774</a>)로 한 번 확인하시면 헛걸음이 없습니다.</p>
+      </section>
 
-        <div class="menu-group">
-          <h3>주류</h3>
-          <ul class="rows">
-            <li><span class="name">소주</span><span class="dots" aria-hidden="true"></span><span class="won">4,000원</span></li>
-            <li><span class="name">맥주</span><span class="dots" aria-hidden="true"></span><span class="won">4,000원</span></li>
-            <li><span class="name">막걸리</span><span class="dots" aria-hidden="true"></span><span class="won">3,500원</span></li>
-          </ul>
+      <!-- 가게 사진 (실사) -->
+      <section class="card" aria-labelledby="photosTitle">
+        <h3 class="card-h" id="photosTitle">📷 가게 사진</h3>
+        <div class="gal">
+          <figure>
+            <img src="hall_menu.jpg" width="900" height="1599" alt="나무 테이블과 의자가 놓인 홀, 벽면에 큰 칠판 메뉴판과 안내 포스터 (실제 사진)" loading="lazy">
+            <figcaption>홀과 전체 메뉴판</figcaption>
+          </figure>
+          <figure>
+            <img src="hall_season.jpg" width="1000" height="750" alt="나무 테이블과 의자가 놓인 홀, 창가와 벽면 계절 메뉴판 (실제 사진)" loading="lazy">
+            <figcaption>홀과 계절 메뉴판</figcaption>
+          </figure>
+          <figure>
+            <img src="exterior.jpg" width="900" height="1599" alt="원조 고향맛 뚝배기 가게 외관 — 큰 간판과 현수막, 메뉴가 적힌 유리문 (실제 사진)" loading="lazy">
+            <figcaption>가게 외관과 간판</figcaption>
+          </figure>
+          <figure>
+            <img src="sign.jpg" width="1093" height="820" alt="원조 고향맛 뚝배기 간판 가까이 (실제 사진)" loading="lazy">
+            <figcaption>간판 가까이</figcaption>
+          </figure>
         </div>
-      </div>
-
-      <button class="menu-photo-btn" type="button" data-src="menu_board.jpg" data-cap="가게 벽면 칠판 메뉴판 — 사진을 누르면 크게 볼 수 있어요 (실제 사진)">
-        <span class="mpb-img"><img src="menu_board.jpg" alt="가게 벽면에 걸린 칠판 메뉴판 — 식사류·사리류·안주류·전류·주류 (실제 사진)" width="860" height="645" loading="lazy"></span>
-        <span class="mpb-txt"><b>전체 메뉴판 사진으로 보기</b><small>벽면 칠판에 적힌 메뉴와 가격</small></span>
-        <span class="mpb-arrow" aria-hidden="true">▶</span>
-      </button>
-
-      <p class="fine">가격은 2026년 12월 가게 메뉴판(칠판)·안내 포스터 실사 사진에서 확실히 읽히는 것만 옮겼습니다. 대표 음식의 가격 중 우거지뼈찜은 메뉴판의 <b>뼈찜</b> 기준입니다. 메뉴판에 더 있거나 바뀐 가격은 전화(<span>010-3353-7774</span>)로 문의해 주세요.</p>
-    </div>
-  </section>
-
-  <!-- ── 4. 가게 사진 ─────────────────────────────────── -->
-  <section class="wrap sec" id="photos" aria-labelledby="photosTitle">
-    <div class="sec-head">
-      <span class="bar" aria-hidden="true"></span><h2 id="photosTitle">가게 사진</h2>
-      <span class="note">옆으로 넘겨 보세요 →</span>
-    </div>
-    <div class="slides" role="group" aria-label="원조 고향맛 뚝배기 가게 사진 모음">
-      <button class="slide tall" type="button" data-src="hall_menu.jpg" data-cap="홀과 전체 메뉴판 (실제 사진)">
-        <span class="ph"><img src="hall_menu.jpg" alt="나무 테이블과 의자가 놓인 홀, 벽면에 큰 칠판 메뉴판과 두부조림·미주구리·과메기 안내 포스터 (실제 사진)" width="900" height="1599" loading="lazy"></span>
-        <span class="cap">홀과 전체 메뉴판</span>
-      </button>
-      <button class="slide" type="button" data-src="hall_season.jpg" data-cap="홀과 계절 메뉴판 (실제 사진)">
-        <span class="ph"><img src="hall_season.jpg" alt="나무 테이블과 의자가 놓인 홀, 창가와 벽면 계절 메뉴판 — 떡만두국·칼국수·콩국수·막국수 8 (실제 사진)" width="1000" height="750" loading="lazy"></span>
-        <span class="cap">홀과 계절 메뉴판</span>
-      </button>
-      <button class="slide tall ext" type="button" data-src="exterior.jpg" data-cap="가게 외관과 간판 — 대구 북구 칠곡중앙대로77길 6-11, 1층 (실제 사진)">
-        <span class="ph"><img src="exterior.jpg" alt="원조 고향맛 뚝배기 가게 외관 — 큰 간판과 010-3353-7774, 미주구리·내장탕·떡만두국·과메기 현수막, 메뉴가 적힌 유리문 (실제 사진)" width="900" height="1599" loading="lazy"></span>
-        <span class="cap">가게 외관과 간판</span>
-      </button>
-      <button class="slide" type="button" data-src="sign.jpg" data-cap="원조 고향맛 뚝배기 간판 (실제 사진)">
-        <span class="ph"><img src="sign.jpg" alt="원조 고향맛 뚝배기 간판 가까이 — 간판에 적힌 010-3353-7774 (실제 사진)" width="1093" height="820" loading="lazy"></span>
-        <span class="cap">간판 가까이</span>
-      </button>
-    </div>
-    <p class="fine">모든 사진은 2026년 12월 가게에서 직접 찍은 실사 사진입니다. 사진을 누르면 크게 볼 수 있어요.</p>
-  </section>
-
-  <!-- ── 5. 오시는 길 · 가게 정보 ──────────────────────── -->
-  <section class="wrap sec" id="way" aria-labelledby="wayTitle">
-    <div class="sec-head"><span class="bar" aria-hidden="true"></span><h2 id="wayTitle">오시는 길 · 가게 정보</h2></div>
-    <div class="card">
-      <dl style="margin:0;">
-        <div class="info-row">
-          <dt>주소</dt>
-          <dd>대구 북구 칠곡중앙대로77길 6-11, 1층<small>태전1동 · 2019년 2월 문을 열어 7년째 같은 자리</small></dd>
-        </div>
-        <div class="info-row">
-          <dt>전화</dt>
-          <dd><a class="tel" href="tel:01033537774">010-3353-7774</a><small>가게 간판에 적힌 번호 · 주문·문의</small></dd>
-        </div>
-        <div class="info-row">
-          <dt>영업시간</dt>
-          <dd>오전 10시 ~ 오후 10시<small>10:00 ~ 22:00</small></dd>
-        </div>
-      </dl>
-      <div class="map-btns">
-        <a class="mb-naver" href="https://m.place.naver.com/restaurant/2096615168/home" target="_blank" rel="noopener" aria-label="네이버 플레이스에서 원조 고향맛 뚝배기 보기 (새 창 열림)">네이버지도</a>
-        <a class="mb-google" href="https://www.google.com/maps/search/?api=1&amp;query=%EC%9B%90%EC%A1%B0%20%EA%B3%A0%ED%96%A5%EB%A7%9B%20%EB%9A%9D%EB%B0%B0%EA%B8%B0%20%EB%8C%80%EA%B5%AC%20%EB%B6%81%EA%B5%AC%20%EC%B9%A0%EA%B3%A1%EC%A4%91%EC%95%99%EB%8C%80%EB%A1%9C77%EA%B8%B8%206-11" target="_blank" rel="noopener" aria-label="구글 지도에서 원조 고향맛 뚝배기 검색 (새 창 열림)">구글지도</a>
-        <a class="mb-call" href="tel:01033537774" aria-label="전화 걸기 010-3353-7774">📞 전화</a>
-      </div>
-      <p class="fine">휴무일·주차 여부는 방문 전에 전화(<span>010-3353-7774</span>)로 한 번 확인하시면 헛걸음이 없습니다.</p>
+        <p class="fine">모든 사진은 2026년 12월 가게에서 직접 찍은 실사 사진입니다. AI 사진은 쓰지 않았습니다.</p>
+      </section>
     </div>
   </section>
 
-  <!-- ── 6. 손님 참여 (10초 설문 · 카톡 공유) ────────────── -->
-  <section class="wrap sec" id="service" aria-labelledby="svcTitle">
-    <div class="svc">
-      <div class="svc-banner">
-        <h2 id="svcTitle">📋 10초 설문 · 카톡 공유</h2>
-        <p>식사하고 나가시는 길에 <em>두 가지만</em> 눌러 주세요</p>
+  <!-- ══════════ 2. 10초 설문·리뷰 ══════════ -->
+  <section class="view" id="view-survey" hidden aria-label="10초 설문·리뷰">
+    <div class="topbar">
+      <div class="topbar-in">
+        <button type="button" class="backbtn" data-back aria-label="뒤로 가기">‹ 뒤로</button>
+        <h2>📝 10초 설문·리뷰</h2>
+        <span class="backbtn back-ghost" aria-hidden="true">‹ 뒤로</span>
       </div>
-      <div class="svc-body">
-        <p class="svc-lead">가게를 아끼는 손님의 <b>한 마디</b>가 동네 가게에 큰 힘이 됩니다.</p>
-        <a class="go go-gold svc-go" id="surveyLink" href="https://docs.google.com/forms/d/e/1FAIpQLSfhFSgcLRJY4pNB44UsPltOTpd7DBe3xfuMVqO2h1qbokYvpw/viewform" target="_blank" rel="noopener" aria-label="원조 고향맛 뚝배기 10초 설문 참여하기 (새 창 열림)">📋 10초 설문 참여하기 <span aria-hidden="true">→</span></a>
-        <button class="go go-share svc-go" id="shareBtn" type="button" aria-label="카톡이나 SNS에 원조 고향맛 뚝배기 가게 공유하기">📣 카톡 · SNS에 가게 공유하기</button>
-        <p class="svc-sharemsg" id="shareMsg" role="status" aria-live="polite"></p>
-        <p class="svc-note"><b>원조 고향맛 뚝배기</b> 10초 설문입니다. 설문과 카톡·SNS 공유, 두 가지만 눌러 주시면 큰 힘이 됩니다.</p>
+    </div>
+    <div class="wrap view-body">
+      <div class="tabs" role="tablist" aria-label="설문과 리뷰">
+        <button type="button" class="tab" id="tabForm" role="tab" aria-selected="true" aria-controls="panelForm">📝 10초 설문</button>
+        <button type="button" class="tab" id="tabReview" role="tab" aria-selected="false" aria-controls="panelReview">⭐ 지도 리뷰 쓰기</button>
+      </div>
+
+      <div class="panel" id="panelForm" role="tabpanel" aria-labelledby="tabForm">
+        <p class="panel-lead">가게를 아끼는 손님의 <b>한 마디</b>가 동네 가게에 큰 힘이 됩니다. 아래 설문은 <b>이 화면 안에서</b> 바로 답할 수 있어요.</p>
+        <div class="formbox">
+          <iframe id="surveyFrame" title="원조 고향맛 뚝배기 10초 설문 (Google Form)" data-src="https://docs.google.com/forms/d/e/1FAIpQLSfhFSgcLRJY4pNB44UsPltOTpd7DBe3xfuMVqO2h1qbokYvpw/viewform?embedded=true" loading="lazy" allowfullscreen></iframe>
+        </div>
+        <p class="form-fallback">설문 화면이 잘 안 보이면 아래 버튼을 눌러 주세요.<br><a class="openlink" href="https://docs.google.com/forms/d/e/1FAIpQLSfhFSgcLRJY4pNB44UsPltOTpd7DBe3xfuMVqO2h1qbokYvpw/viewform" target="_blank" rel="noopener">📋 설문 새 창에서 열기 (닫으면 이 자리로 돌아와요)</a></p>
+      </div>
+
+      <div class="panel" id="panelReview" role="tabpanel" aria-labelledby="tabReview" hidden>
+        <p class="panel-lead">식사 후 솔직한 후기를 남겨 주시면 동네 가게에 큰 힘이 됩니다. 아래 버튼은 <b>새 창</b>에서 열리고, 창을 닫으면 바로 이 자리로 돌아옵니다.</p>
+        <a class="golink nv" id="reviewNaver" href="https://m.place.naver.com/restaurant/2096615168/review" target="_blank" rel="noopener" aria-label="네이버 리뷰 — 원조 고향맛 뚝배기 리뷰 작성 (새 창 열림)">
+          <span class="badge" aria-hidden="true">N</span>
+          <span class="gt"><b>네이버 리뷰</b><small>원조 고향맛 뚝배기 · 영수증 사진 인증</small></span>
+          <span class="ar" aria-hidden="true">→</span>
+        </a>
+        <a class="golink gg" id="reviewGoogle" href="https://www.google.com/maps/search/?api=1&amp;query=%EC%9B%90%EC%A1%B0%20%EA%B3%A0%ED%96%A5%EB%A7%9B%20%EB%9A%9D%EB%B0%B0%EA%B8%B0%20%EB%8C%80%EA%B5%AC%20%EB%B6%81%EA%B5%AC%20%EC%B9%A0%EA%B3%A1%EC%A4%91%EC%95%99%EB%8C%80%EB%A1%9C77%EA%B8%B8%206-11" target="_blank" rel="noopener" aria-label="구글 지도에서 원조 고향맛 뚝배기 찾아 리뷰 작성 (새 창 열림)">
+          <span class="badge" aria-hidden="true">G</span>
+          <span class="gt"><b>구글 리뷰</b><small>구글 지도에서 가게 찾기 · 별점과 한 줄 후기</small></span>
+          <span class="ar" aria-hidden="true">→</span>
+        </a>
+        <p class="review-tip">💡 네이버 리뷰는 영수증 사진을 함께 올리는 영수증 리뷰로 남길 수 있고, 구글 리뷰는 지도에서 가게를 찾아 별점과 한 줄 후기를 남기면 됩니다.</p>
+        <p class="fine">네이버 리뷰는 네이버 플레이스의 <b>원조 고향맛 뚝배기</b> 리뷰 작성 화면으로 바로 연결됩니다.</p>
       </div>
     </div>
   </section>
 
-  <!-- ── 7. 솔직한 후기 ───────────────────────────────── -->
-  <section class="wrap sec" id="review" aria-labelledby="reviewTitle">
-    <div class="sec-head"><span class="bar" aria-hidden="true"></span><h2 id="reviewTitle">솔직한 후기 남기기</h2></div>
-    <div class="card review-card">
-      <p class="review-lead">식사 후 솔직한 후기를 남겨 주시면 동네 가게에 큰 힘이 됩니다.</p>
-      <p class="review-desc">계산 후 영수증이 있으면 <b class="nv">네이버 리뷰</b>를, 구글 지도에는 <b class="gg">구글 리뷰</b>를 눌러 주세요.</p>
-      <a class="go go-nv" id="reviewNaver" href="https://m.place.naver.com/restaurant/2096615168/review" target="_blank" rel="noopener" aria-label="네이버 리뷰 — 원조 고향맛 뚝배기 리뷰 작성 (새 창 열림)">
-        <span class="go-badge" aria-hidden="true">N</span>
-        <span class="go-txt"><b>네이버 리뷰</b><small>원조 고향맛 뚝배기 · 영수증 사진 인증</small></span>
-        <span class="go-arrow" aria-hidden="true">→</span>
-      </a>
-      <a class="go go-gg" id="reviewGoogle" href="https://www.google.com/maps/search/?api=1&amp;query=%EC%9B%90%EC%A1%B0%20%EA%B3%A0%ED%96%A5%EB%A7%9B%20%EB%9A%9D%EB%B0%B0%EA%B8%B0%20%EB%8C%80%EA%B5%AC%20%EB%B6%81%EA%B5%AC%20%EC%B9%A0%EA%B3%A1%EC%A4%91%EC%95%99%EB%8C%80%EB%A1%9C77%EA%B8%B8%206-11" target="_blank" rel="noopener" aria-label="구글 지도에서 원조 고향맛 뚝배기 찾아 리뷰 작성 (새 창 열림)">
-        <span class="go-badge" aria-hidden="true">G</span>
-        <span class="go-txt"><b>구글 리뷰</b><small>구글 지도에서 가게 찾기 · 별점과 한 줄 후기</small></span>
-        <span class="go-arrow" aria-hidden="true">→</span>
-      </a>
-      <p class="fine">네이버 리뷰는 네이버 플레이스의 <b>원조 고향맛 뚝배기</b> 리뷰 작성 화면으로 바로 연결됩니다.</p>
+  <!-- ══════════ 3. 10칸 도장판 ══════════ -->
+  <section class="view" id="view-stamp" hidden aria-label="10칸 도장판">
+    <div class="topbar">
+      <div class="topbar-in">
+        <button type="button" class="backbtn" data-back aria-label="뒤로 가기">‹ 뒤로</button>
+        <h2>🎟️ 10칸 도장판</h2>
+        <span class="backbtn back-ghost" aria-hidden="true">‹ 뒤로</span>
+      </div>
+    </div>
+    <div class="wrap view-body">
+      <div class="stamp-hero">
+        <p class="stamp-kicker">원조 고향맛 뚝배기 · 단골 10칸 도장판</p>
+        <h3 class="stamp-benefit">사장님 서비스 제공 <span>(시범 운영)</span></h3>
+        <p class="stamp-meter"><b id="stampCount">0</b> / 10칸 <span class="left" id="stampLeft">10칸을 모으면 완성!</span></p>
+      </div>
+
+      <div class="board" id="board" role="list" aria-label="10칸 도장판"></div>
+
+      <div class="done-banner" id="doneBanner" hidden>🎉 10칸 완성! <b>[사용 완료]</b><small>사장님께 이 화면을 보여 주세요.</small></div>
+
+      <button type="button" class="stampbtn" id="stampBtn"><span id="stampBtnTxt">🎟️ 도장 받기</span><small>사장님 번호 입력</small></button>
+
+      <p class="stamp-note">※ 시연용 도장판입니다. 도장은 이 폰(브라우저)에만 저장되고, 정식 혜택 협의 전까지 시범 운영됩니다.</p>
     </div>
   </section>
 
-  <!-- ── 8. 푸터 ──────────────────────────────────────── -->
-  <footer class="foot">
-    <div class="wrap">
-      <p class="foot-note">원조 고향맛 뚝배기 · 대구 북구 칠곡중앙대로77길 6-11, 1층 · <span>010-3353-7774</span><br>영업시간 오전 10시 ~ 오후 10시<br>가격·사진 출처: 2026년 12월 가게 메뉴판·실사 사진</p>
-      <p class="foot-link"><a href="../">← 동네 맛집 안내</a></p>
-      <p class="foot-yt"><a href="https://youtube.com/shorts/5C2becU-Uqs" target="_blank" rel="noopener">유튜브에서도 보기 ↗</a></p>
-    </div>
-  </footer>
 </main>
 
-<!-- 라이트박스 -->
-<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="사진 크게 보기">
-  <img id="lbImg" alt="">
-  <p id="lbCap"></p>
-  <button type="button" id="lbClose">닫기</button>
+<!-- 하단 번호 입력 시트 -->
+<div class="sheet-wrap" id="sheetWrap" hidden>
+  <div class="sheet-backdrop" id="sheetBackdrop"></div>
+  <section class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="pinTitle">
+    <div class="sheet-grip" aria-hidden="true"></div>
+    <button type="button" class="sheet-x" id="pinClose" aria-label="닫기">×</button>
+    <div class="sheet-seal" aria-hidden="true">印</div>
+    <h3 id="pinTitle">사장님 4자리 번호</h3>
+    <p class="sheet-hint" id="pinHint">사장님께 번호를 받아 입력해 주세요.</p>
+    <form id="pinForm" novalidate autocomplete="off">
+      <div class="pin-row" id="pinRow">
+        <input class="pin" id="pin0" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="1" autocomplete="off" aria-label="번호 1번째 자리">
+        <input class="pin" id="pin1" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="1" autocomplete="off" aria-label="번호 2번째 자리">
+        <input class="pin" id="pin2" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="1" autocomplete="off" aria-label="번호 3번째 자리">
+        <input class="pin" id="pin3" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="1" autocomplete="off" aria-label="번호 4번째 자리">
+      </div>
+      <p class="pin-err" id="pinErr" role="alert" aria-live="assertive"></p>
+      <button type="submit" class="pin-ok" id="pinOk">확인</button>
+    </form>
+    <button type="button" class="pin-cancel" id="pinCancel">닫기</button>
+  </section>
 </div>
 
-<!-- 하단 고정 -->
-<nav class="dock" aria-label="빠른 메뉴">
-  <a class="d-call" href="tel:01033537774">전화</a>
-  <a class="d-etc" href="#menu">메뉴</a>
-  <a class="d-etc" href="#way">길찾기</a>
-  <a class="d-etc" href="#service">공유</a>
-</nav>
+<!-- 토스트 -->
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script>
 (function(){
   "use strict";
 
-  /* 큰 글씨 토글 (기기별 설정) */
-  var bigBtn = document.getElementById('bigText');
-  var KEY = 'gohyang.bigtext';
-  function applyBig(on){
-    document.documentElement.classList.toggle('lg', on);
-    bigBtn.setAttribute('aria-pressed', on ? 'true' : 'false');
-    bigBtn.textContent = on ? '가−' : '가+';
-  }
-  var saved = null;
-  try { saved = sessionStorage.getItem(KEY); } catch(e){}
-  applyBig(saved === '1');
-  bigBtn.addEventListener('click', function(){
-    var on = !document.documentElement.classList.contains('lg');
-    applyBig(on);
-    try { sessionStorage.setItem(KEY, on ? '1' : '0'); } catch(e){}
-  });
+  var $ = function(id){ return document.getElementById(id); };
+  function on(el, ev, fn){ if (el) el.addEventListener(ev, fn); }
 
-  /* 전체 메뉴 펼치기 / 접기 */
-  var moreBtn = document.getElementById('moreBtn');
-  var fullMenu = document.getElementById('fullMenu');
-  var moreLabel = document.getElementById('moreLabel');
-  moreBtn.addEventListener('click', function(){
-    var open = moreBtn.getAttribute('aria-expanded') === 'true';
-    moreBtn.setAttribute('aria-expanded', open ? 'false' : 'true');
-    fullMenu.hidden = open;
-    moreLabel.textContent = open ? '전체 메뉴 펼치기' : '전체 메뉴 접기';
-    if (open) {
-      try { moreBtn.scrollIntoView({behavior:'smooth', block:'center'}); } catch(e){ moreBtn.scrollIntoView(); }
+  /* ═══════════════════════════════════════════════════════════
+     1. 화면 전환 · 뒤로 가기(history.pushState / popstate)
+        — 폰 뒤로 가기로 페이지 밖으로 나가지 않고,
+          방금 보던 화면·탭·단계 그 자리로 돌아온다.
+     ═══════════════════════════════════════════════════════════ */
+  var VIEW_IDS = { home:'view-home', story:'view-story', survey:'view-survey', stamp:'view-stamp' };
+  var canHist = !!(window.history && history.pushState && history.replaceState);
+
+  function norm(s){
+    s = s || {};
+    var v = VIEW_IDS[s.v] ? s.v : 'home';
+    var o = { v: v };
+    if (v === 'survey') o.tab = (s.tab === 'review') ? 'review' : 'form';
+    if (v === 'stamp') o.sheet = (s.sheet === 'pin') ? 'pin' : '';
+    if (s.root) o.root = 1;
+    if (s.guard) o.guard = 1;
+    return o;
+  }
+  function hashOf(s){
+    if (s.v === 'story') return '#story';
+    if (s.v === 'survey') return (s.tab === 'review') ? '#survey-review' : '#survey';
+    if (s.v === 'stamp') return '#stamp';
+    return '#home';
+  }
+  function parseHash(h){
+    h = String(h || '').replace(/^#/, '');
+    if (h === 'story') return { v:'story' };
+    if (h === 'survey') return { v:'survey', tab:'form' };
+    if (h === 'survey-review') return { v:'survey', tab:'review' };
+    if (h === 'stamp') return { v:'stamp', sheet:'' };
+    return { v:'home' };
+  }
+
+  var cur = norm(parseHash(location.hash));
+  var prevView = null;
+
+  function render(s, opts){
+    opts = opts || {};
+    var v = s.v;
+    Object.keys(VIEW_IDS).forEach(function(k){
+      var el = $(VIEW_IDS[k]);
+      if (el) el.hidden = (k !== v);
+    });
+    document.body.setAttribute('data-view', v);
+
+    if (v === 'survey') renderSurveyTab(s.tab || 'form');
+    if (v === 'stamp') renderStamp();
+    syncSheet(v === 'stamp' && s.sheet === 'pin');
+
+    var changedView = (prevView !== v);
+    prevView = v;
+    if (opts.scroll !== false && changedView !== false) {
+      if (changedView || v === 'survey') {
+        try { window.scrollTo(0, 0); } catch(e){}
+      }
+    }
+    if (changedView && v !== 'home' && !opts.noFocus) {
+      var h = $(VIEW_IDS[v]).querySelector('.topbar h2');
+      if (h) {
+        h.setAttribute('tabindex', '-1');
+        try { h.focus({preventScroll:true}); } catch(e){ try { h.focus(); } catch(e2){} }
+      }
+    }
+  }
+
+  function pushState(next, opts){
+    next = norm(next);
+    if (canHist) history.pushState(next, '', hashOf(next));
+    var prev = cur;
+    cur = next;
+    render(cur, opts);
+  }
+
+  function goBack(){
+    if (canHist) {
+      history.back();
+    } else {
+      cur = { v:'home' };
+      render(cur);
+    }
+  }
+
+  /* 첫 진입: 첫 화면을 뿌리(root)로 두고,
+     - 첫 화면에서 시작하면 그 위에 '여유 칸(guard)'을 하나 쌓아
+       맨 첫 화면에서 뒤로 가기를 눌러도 페이지 밖으로 나가지 않고 첫 화면에 머문다.
+     - 주소에 #story 같은 꼬리가 있어 그 화면에서 시작하면 뿌리(첫 화면) 위에 그 화면을 쌓아
+       뒤로 가기 → 첫 화면이 되게 한다. */
+  function initHistory(){
+    if (!canHist) { render(cur); return; }
+    var start = norm(parseHash(location.hash));
+    history.replaceState({ v:'home', root:1 }, '', '#home');
+    if (start.v !== 'home') {
+      history.pushState(start, '', hashOf(start));
+    } else {
+      history.pushState({ v:'home', guard:1 }, '', '#home');
+    }
+    cur = start;
+    render(cur, { noFocus:true });
+  }
+
+  window.addEventListener('popstate', function(e){
+    var s = e.state ? norm(e.state) : norm(parseHash(location.hash));
+    var prev = cur;
+    cur = s;
+    render(cur);
+    /* 뿌리(root)나 여유 칸(guard)에 닿았으면 여유 칸을 다시 쌓아
+       다음 뒤로 가기에도 페이지 밖으로 나가지 않게 한다. */
+    if (canHist && (s.root || s.guard)) {
+      var g = norm(s); g.root = 0; g.guard = 1; g.sheet = '';
+      history.pushState(g, '', hashOf(g));
     }
   });
 
-  /* 라이트박스 */
-  var lb = document.getElementById('lightbox');
-  var lbImg = document.getElementById('lbImg');
-  var lbCap = document.getElementById('lbCap');
-  var lbClose = document.getElementById('lbClose');
-  function openLb(src, cap){
-    lbImg.src = src;
-    lbImg.alt = cap || '';
-    lbCap.textContent = cap || '';
-    lb.classList.add('on');
-    document.body.style.overflow = 'hidden';
-  }
-  function closeLb(){
-    lb.classList.remove('on');
-    lbImg.removeAttribute('src');
-    document.body.style.overflow = '';
-  }
-  document.querySelectorAll('[data-src]').forEach(function(el){
-    el.addEventListener('click', function(){
-      openLb(el.getAttribute('data-src'), el.getAttribute('data-cap'));
+  /* 첫 화면 3버튼 · 내부 화면 뒤로 버튼 */
+  Array.prototype.forEach.call(document.querySelectorAll('[data-go]'), function(b){
+    on(b, 'click', function(){
+      var v = b.getAttribute('data-go');
+      if (v === 'story') pushState({ v:'story' });
+      else if (v === 'survey') pushState({ v:'survey', tab:'form' });
+      else if (v === 'stamp') pushState({ v:'stamp', sheet:'' });
     });
   });
-  lbClose.addEventListener('click', closeLb);
-  lb.addEventListener('click', function(e){ if(e.target === lb) closeLb(); });
-  document.addEventListener('keydown', function(e){ if(e.key === 'Escape' && lb.classList.contains('on')) closeLb(); });
+  Array.prototype.forEach.call(document.querySelectorAll('[data-back]'), function(b){
+    on(b, 'click', function(){ goBack(); });
+  });
 
-  /* 1분 가게 소개 말로 듣기 (intro_gohyang.mp3 · ko-KR-SunHiNeural) */
-  var voiceBtn = document.getElementById('voiceBtn');
-  var voiceIco = document.getElementById('voiceIco');
-  var voiceTxt = document.getElementById('voiceTxt');
-  var voiceNote = document.getElementById('voiceNote');
-  var voiceFill = document.getElementById('voiceFill');
-  var introAudio = document.getElementById('introAudio');
+  /* ═══════════════════════════════════════════════════════════
+     2. 설문 · 리뷰 탭 (탭도 history에 쌓여 뒤로 가기로 직전 탭 복귀)
+     ═══════════════════════════════════════════════════════════ */
+  var tabForm = $('tabForm'), tabReview = $('tabReview');
+  var panelForm = $('panelForm'), panelReview = $('panelReview');
+  var surveyFrame = $('surveyFrame');
+
+  function renderSurveyTab(tab){
+    var isReview = (tab === 'review');
+    if (tabForm) tabForm.setAttribute('aria-selected', isReview ? 'false' : 'true');
+    if (tabReview) tabReview.setAttribute('aria-selected', isReview ? 'true' : 'false');
+    if (panelForm) panelForm.hidden = isReview;
+    if (panelReview) panelReview.hidden = !isReview;
+    /* 설문 iframe은 처음 설문 탭을 열 때 불러온다 (첫 화면 가볍게) */
+    if (!isReview && surveyFrame && !surveyFrame.getAttribute('src')) {
+      var src = surveyFrame.getAttribute('data-src');
+      if (src) surveyFrame.setAttribute('src', src);
+    }
+  }
+  on(tabForm, 'click', function(){
+    if (cur.v === 'survey' && cur.tab !== 'form') pushState({ v:'survey', tab:'form' });
+  });
+  on(tabReview, 'click', function(){
+    if (cur.v === 'survey' && cur.tab !== 'review') pushState({ v:'survey', tab:'review' });
+  });
+
+  /* ═══════════════════════════════════════════════════════════
+     3. 1분 가게 소개 음성 · 15초 영상
+     ═══════════════════════════════════════════════════════════ */
+  var voiceBtn = $('voiceBtn'), voiceIco = $('voiceIco'), voiceTxt = $('voiceTxt');
+  var voiceNote = $('voiceNote'), voiceFill = $('voiceFill'), introAudio = $('introAudio');
+  var film = $('gohyangFilm');
   function pauseIntro(){ try { introAudio.pause(); } catch(e){} }
+
   var vDur = 0, vFallback = 44, vFixTried = false;
   function vClock(sec){
     sec = Math.max(0, Math.floor(sec || 0));
     return Math.floor(sec / 60) + ':' + (sec % 60 < 10 ? '0' : '') + (sec % 60);
   }
-  /* 길이 헤더 없이 스트리밍될 때 duration이 Infinity로 오면 끝으로 한 번 보내 실제 길이를 읽게 함 */
   function vFixDuration(){
-    if (vFixTried || introAudio.duration !== Infinity) return;
+    if (vFixTried || !introAudio || introAudio.duration !== Infinity) return;
     vFixTried = true;
     try { introAudio.currentTime = 1e7; } catch(e){}
   }
   function vNote(){
+    if (!introAudio) return;
     vFixDuration();
     var d = introAudio.duration;
     if (isFinite(d) && d > 0) vDur = d;
@@ -934,7 +856,8 @@
     var playing = !introAudio.paused && !introAudio.ended;
     var mid = introAudio.currentTime > 0 && !introAudio.ended;
     var pct = Math.min(100, introAudio.currentTime / total * 100);
-    voiceFill.style.width = pct + '%';
+    if (voiceFill) voiceFill.style.width = pct + '%';
+    if (!voiceNote) return;
     if (playing || mid) {
       voiceNote.textContent = (playing ? '재생 중 ' : '일시정지 ') + vClock(introAudio.currentTime) + ' / ' + vClock(Math.ceil(total));
       voiceNote.classList.toggle('playing', playing);
@@ -944,52 +867,247 @@
     }
   }
   function vPaint(){
+    if (!introAudio) return;
     var playing = !introAudio.paused && !introAudio.ended;
-    voiceBtn.setAttribute('aria-pressed', playing ? 'true' : 'false');
-    voiceBtn.classList.toggle('playing', playing);
-    voiceIco.textContent = playing ? '⏸' : '🔊';
-    voiceTxt.textContent = playing ? '재생 중 · 누르면 멈춤' : '1분 가게 소개 듣기';
+    if (voiceBtn) {
+      voiceBtn.setAttribute('aria-pressed', playing ? 'true' : 'false');
+      voiceBtn.classList.toggle('playing', playing);
+    }
+    if (voiceIco) voiceIco.textContent = playing ? '⏸' : '🔊';
+    if (voiceTxt) voiceTxt.textContent = playing ? '재생 중 · 누르면 멈춤' : '1분 가게 소개 듣기';
     vNote();
   }
-  voiceBtn.addEventListener('click', function(){
+  on(voiceBtn, 'click', function(){
+    if (!introAudio) return;
     if (introAudio.paused) {
       var pr = introAudio.play();
       if (pr && pr.catch) pr.catch(function(){
-        voiceNote.textContent = '음성을 불러오지 못했어요. 잠시 뒤 다시 눌러 주세요.';
+        if (voiceNote) voiceNote.textContent = '음성을 불러오지 못했어요. 잠시 뒤 다시 눌러 주세요.';
       });
     } else {
       introAudio.pause();
     }
   });
-  introAudio.addEventListener('loadedmetadata', vNote);
-  introAudio.addEventListener('durationchange', vNote);
-  introAudio.addEventListener('play', vPaint);
-  introAudio.addEventListener('pause', vPaint);
-  introAudio.addEventListener('ended', function(){ introAudio.currentTime = 0; vPaint(); });
-  introAudio.addEventListener('timeupdate', vNote);
-  vPaint();
-
-  /* 15초 음식 영상 — 소개 음성과 서로 겹치지 않게 */
-  var film = document.getElementById('gohyangFilm');
+  if (introAudio) {
+    on(introAudio, 'loadedmetadata', vNote);
+    on(introAudio, 'durationchange', vNote);
+    on(introAudio, 'play', vPaint);
+    on(introAudio, 'pause', vPaint);
+    on(introAudio, 'ended', function(){ introAudio.currentTime = 0; vPaint(); });
+    on(introAudio, 'timeupdate', vNote);
+    vPaint();
+  }
   if (film) {
-    film.addEventListener('play', pauseIntro);
-    introAudio.addEventListener('play', function(){ try { film.pause(); } catch(e){} });
+    on(film, 'play', pauseIntro);
+    if (introAudio) on(introAudio, 'play', function(){ try { film.pause(); } catch(e){} });
   }
 
-  /* 카톡·SNS 가게 공유 (navigator.share → 실패/차단 시 주소 복사 안내) */
-  var shareBtn = document.getElementById('shareBtn');
-  var shareMsg = document.getElementById('shareMsg');
-  var PLANNED_URL = 'https://ch8563kces-art.github.io/-/gohyang/';
-  /* 공유 주소: 실제 배포 주소(https)로 열렸으면 지금 주소를, 로컬이면 정식 배포 주소를 씀 */
-  function pageUrl(){
-    if (location.protocol === 'http:' || location.protocol === 'https:') {
-      var h = location.hostname;
-      if (h !== 'localhost' && h !== '127.0.0.1' && h !== '0.0.0.0') {
-        var p = location.pathname.replace(/index\\.html$/, '');
-        if (p.charAt(p.length - 1) !== '/') p += '/';
-        return location.origin + p;
+  /* ═══════════════════════════════════════════════════════════
+     4. 10칸 도장판 (시연용 · 손님 폰 localStorage 저장)
+        - 사장님 4자리 번호로 1칸 적립
+        - 10칸 완성 시 [사용 완료] 표시 → 사장님 번호로 0칸 리셋
+     ═══════════════════════════════════════════════════════════ */
+  var STAMP_KEY = 'gohyang.stamp.v1';
+  var STAMP_TOTAL = 10;
+  var OWNER_PIN = '1234';            /* 시연용 임시 사장님 번호 (화면에 표시하지 않음) */
+  var stamp = loadStamp();
+
+  function loadStamp(){
+    try {
+      var raw = localStorage.getItem(STAMP_KEY);
+      if (raw) {
+        var o = JSON.parse(raw);
+        if (o && typeof o.n === 'number' && isFinite(o.n)) {
+          var n = Math.max(0, Math.min(STAMP_TOTAL, Math.floor(o.n)));
+          var at = Array.isArray(o.at) ? o.at.slice(0, n) : [];
+          return { n: n, at: at };
+        }
       }
+    } catch(e){}
+    return { n: 0, at: [] };
+  }
+  function saveStamp(){
+    try { localStorage.setItem(STAMP_KEY, JSON.stringify(stamp)); } catch(e){}
+  }
+
+  var boardEl = $('board'), stampCountEl = $('stampCount'), stampLeftEl = $('stampLeft');
+  var doneBanner = $('doneBanner'), stampBtnTxt = $('stampBtnTxt'), stampBtn = $('stampBtn');
+  var lastPopIndex = -1;
+
+  function renderStamp(justStamped){
+    if (!boardEl) return;
+    var n = stamp.n;
+    boardEl.innerHTML = '';
+    for (var i = 0; i < STAMP_TOTAL; i++) {
+      var done = i < n;
+      var cell = document.createElement('div');
+      cell.className = 'scell' + (done ? ' done' : '') + (justStamped && i === n - 1 ? ' pop' : '');
+      cell.setAttribute('role', 'listitem');
+      cell.setAttribute('aria-label', (i + 1) + '번 칸 ' + (done ? '도장 완료' : '비어 있음'));
+      if (done) {
+        cell.innerHTML = '<span class="cseal" aria-hidden="true">印</span><span class="done-num" aria-hidden="true">' + (i + 1) + '</span>';
+      } else {
+        cell.innerHTML = '<span class="cnum" aria-hidden="true">' + (i + 1) + '</span>';
+      }
+      boardEl.appendChild(cell);
     }
+    if (stampCountEl) stampCountEl.textContent = String(n);
+    if (stampLeftEl) stampLeftEl.textContent = (n >= STAMP_TOTAL) ? '10칸 모두 모았어요!' : ((STAMP_TOTAL - n) + '칸 더 모으면 완성!');
+    if (doneBanner) doneBanner.hidden = (n < STAMP_TOTAL);
+    if (stampBtnTxt) stampBtnTxt.textContent = (n >= STAMP_TOTAL) ? '사용 완료 처리 · 새 도장판 시작' : '🎟️ 도장 받기';
+    if (stampBtn) stampBtn.classList.toggle('reset', n >= STAMP_TOTAL);
+    if (stampBtn) stampBtn.setAttribute('aria-label', (n >= STAMP_TOTAL) ? '사용 완료 처리 — 사장님 번호 입력' : '도장 받기 — 사장님 번호 입력');
+    var hint = $('pinHint');
+    if (hint) hint.textContent = (n >= STAMP_TOTAL) ? '사용 완료를 확인합니다. 사장님 번호를 입력해 주세요.' : '사장님께 번호를 받아 입력해 주세요.';
+  }
+
+  /* 사장님 번호 시트 (열기/닫기도 history 상태) */
+  var sheetWrap = $('sheetWrap'), sheetBackdrop = $('sheetBackdrop');
+  var pinForm = $('pinForm'), pinRow = $('pinRow'), pinErr = $('pinErr');
+  var pinClose = $('pinClose'), pinCancel = $('pinCancel');
+  var pins = [$('pin0'), $('pin1'), $('pin2'), $('pin3')];
+  var sheetHideTimer = null;
+
+  function clearPins(){
+    for (var i = 0; i < pins.length; i++) {
+      pins[i].value = '';
+      pins[i].classList.remove('filled');
+    }
+  }
+  function resetPinMsg(){
+    clearPins();
+    if (pinErr) pinErr.textContent = '';
+  }
+  function syncSheet(open){
+    if (!sheetWrap) return;
+    if (open) {
+      window.clearTimeout(sheetHideTimer);
+      resetPinMsg();
+      sheetWrap.hidden = false;
+      document.body.classList.add('sheet-open');
+      window.requestAnimationFrame(function(){
+        window.requestAnimationFrame(function(){ sheetWrap.classList.add('on'); });
+      });
+      window.setTimeout(function(){
+        try { pins[0].focus({preventScroll:true}); } catch(e){ try { pins[0].focus(); } catch(e2){} }
+      }, 160);
+    } else {
+      sheetWrap.classList.remove('on');
+      document.body.classList.remove('sheet-open');
+      window.clearTimeout(sheetHideTimer);
+      sheetHideTimer = window.setTimeout(function(){
+        if (!sheetWrap.classList.contains('on')) sheetWrap.hidden = true;
+      }, 220);
+    }
+  }
+  function openSheet(){
+    if (cur.v === 'stamp' && cur.sheet !== 'pin') pushState({ v:'stamp', sheet:'pin' }, { scroll:false });
+  }
+  function closeSheet(){
+    if (cur.v === 'stamp' && cur.sheet === 'pin') goBack();
+  }
+  function shakePins(){
+    if (!pinRow) return;
+    pinRow.classList.remove('shake');
+    void pinRow.offsetWidth;
+    pinRow.classList.add('shake');
+  }
+
+  on(stampBtn, 'click', openSheet);
+  on(pinClose, 'click', closeSheet);
+  on(pinCancel, 'click', closeSheet);
+  on(sheetBackdrop, 'click', closeSheet);
+  document.addEventListener('keydown', function(e){
+    if (e.key === 'Escape' && !sheetWrap.hidden) closeSheet();
+  });
+
+  pins.forEach(function(inp, i){
+    on(inp, 'input', function(){
+      var v = inp.value.replace(/[^0-9]/g, '');
+      inp.value = v.slice(-1);
+      inp.classList.toggle('filled', !!inp.value);
+      if (pinErr) pinErr.textContent = '';
+      if (inp.value && i < pins.length - 1) {
+        try { pins[i + 1].focus({preventScroll:true}); } catch(e){ pins[i + 1].focus(); }
+      }
+    });
+    on(inp, 'keydown', function(e){
+      if (e.key === 'Backspace' && !inp.value && i > 0) {
+        e.preventDefault();
+        pins[i - 1].value = '';
+        pins[i - 1].classList.remove('filled');
+        pins[i - 1].focus();
+      } else if (e.key === 'ArrowLeft' && i > 0) {
+        e.preventDefault(); pins[i - 1].focus();
+      } else if (e.key === 'ArrowRight' && i < pins.length - 1) {
+        e.preventDefault(); pins[i + 1].focus();
+      }
+    });
+    on(inp, 'focus', function(){ try { inp.select(); } catch(e){} });
+    on(inp, 'paste', function(e){
+      var t = '';
+      try { t = (e.clipboardData || window.clipboardData).getData('text') || ''; } catch(err){ t = ''; }
+      var digits = t.replace(/[^0-9]/g, '').slice(0, 4);
+      if (!digits) return;
+      e.preventDefault();
+      for (var k = 0; k < pins.length; k++) {
+        if (k < digits.length) { pins[k].value = digits[k]; pins[k].classList.add('filled'); }
+      }
+      pins[Math.min(digits.length, pins.length - 1)].focus();
+    });
+  });
+
+  on(pinForm, 'submit', function(e){
+    e.preventDefault();
+    var code = '';
+    for (var i = 0; i < pins.length; i++) code += pins[i].value;
+    if (code.length < 4) {
+      if (pinErr) pinErr.textContent = '4자리를 모두 입력해 주세요.';
+      shakePins();
+      return;
+    }
+    if (code !== OWNER_PIN) {
+      clearPins();
+      if (pinErr) pinErr.textContent = '번호가 맞지 않아요. 사장님께 다시 확인해 주세요.';
+      shakePins();
+      try { pins[0].focus({preventScroll:true}); } catch(e){ pins[0].focus(); }
+      return;
+    }
+    if (pinErr) pinErr.textContent = '';
+    if (stamp.n >= STAMP_TOTAL) {
+      /* 10칸 완성 → 사장님 번호로 사용 완료 처리(0칸 리셋) */
+      stamp = { n: 0, at: [] };
+      saveStamp();
+      renderStamp(false);
+      showToast('사용 완료 처리했어요. 새 도장판으로 시작합니다.', 3000);
+    } else {
+      stamp.n += 1;
+      stamp.at.push(Date.now());
+      saveStamp();
+      renderStamp(true);
+      if (stamp.n >= STAMP_TOTAL) showToast('도장 10칸 완성! 사장님께 [사용 완료] 화면을 보여 주세요.', 3200);
+      else showToast('도장 ' + stamp.n + '칸 찍었어요! (' + stamp.n + ' / 10)', 2600);
+    }
+    clearPins();
+    goBack();
+  });
+
+  /* ═══════════════════════════════════════════════════════════
+     5. 친구에게 공유 · #해시태그 복사
+     ═══════════════════════════════════════════════════════════ */
+  var PLANNED_URL = 'https://ch8563kces-art.github.io/-/gohyang/';
+  var HASH_TAGS = '#대구태전동맛집 #원조고향맛뚝배기 #태전동뚝배기 #대구북구맛집';
+  function pageUrl(){
+    try {
+      if (location.protocol === 'http:' || location.protocol === 'https:') {
+        var h = location.hostname;
+        if (h !== 'localhost' && h !== '127.0.0.1' && h !== '0.0.0.0') {
+          var p = location.pathname.replace(/index\.html$/, '');
+          if (p.charAt(p.length - 1) !== '/') p += '/';
+          return location.origin + p;
+        }
+      }
+    } catch(e){}
     return PLANNED_URL;
   }
   var SHARE_DATA = {
@@ -997,9 +1115,13 @@
     text: '우거지뼈찜·오삼불고기·두부조림 — 대구 북구 칠곡중앙대로77길 6-11, 1층 · 010-3353-7774',
     url: pageUrl()
   };
-  function showShareMsg(html){
-    shareMsg.innerHTML = html;
-    shareMsg.classList.add('on');
+  var toastEl = $('toast'), toastTimer = null;
+  function showToast(msg, ms){
+    if (!toastEl) return;
+    toastEl.textContent = msg;
+    toastEl.classList.add('on');
+    window.clearTimeout(toastTimer);
+    toastTimer = window.setTimeout(function(){ toastEl.classList.remove('on'); }, ms || 2800);
   }
   function legacyCopy(text){
     try {
@@ -1015,35 +1137,43 @@
       return !!ok;
     } catch(e){ return false; }
   }
-  function copyShareUrl(){
+  function copyText(text){
     if (navigator.clipboard && navigator.clipboard.writeText) {
-      return navigator.clipboard.writeText(SHARE_DATA.url).then(function(){ return true; }, function(){ return legacyCopy(SHARE_DATA.url); });
+      return navigator.clipboard.writeText(text).then(function(){ return true; }, function(){ return legacyCopy(text); });
     }
-    return Promise.resolve(legacyCopy(SHARE_DATA.url));
+    return Promise.resolve(legacyCopy(text));
   }
-  function afterCopy(ok){
-    if (ok) {
-      showShareMsg('✅ 공유 주소가 복사되었습니다! 카톡이나 SNS에 붙여 넣어 주세요.<span class="url">' + SHARE_DATA.url + '</span>');
-    } else {
-      showShareMsg('아래 주소를 길게 눌러 복사한 뒤 카톡이나 SNS에 붙여 넣어 주세요.<span class="url">' + SHARE_DATA.url + '</span>');
+
+  on($('shareBtn'), 'click', function(){
+    function fallbackCopy(){
+      copyText(SHARE_DATA.url).then(function(ok){
+        if (ok) showToast('주소가 복사됐어요! 카톡에 붙여 넣어 주세요', 2800);
+        else showToast('주소를 복사하지 못했어요. 길게 눌러 복사해 주세요: ' + SHARE_DATA.url, 4500);
+      });
     }
-  }
-  shareBtn.addEventListener('click', function(){
     if (navigator.share) {
       try {
         navigator.share(SHARE_DATA).then(function(){
-          showShareMsg('📣 공유가 완료되었습니다!');
+          showToast('공유 창을 열었어요!', 2200);
         }).catch(function(err){
           if (err && err.name === 'AbortError') return;
-          copyShareUrl().then(afterCopy);
+          fallbackCopy();
         });
-      } catch(e){
-        copyShareUrl().then(afterCopy);
-      }
+      } catch(e){ fallbackCopy(); }
     } else {
-      copyShareUrl().then(afterCopy);
+      fallbackCopy();
     }
   });
+
+  on($('hashBtn'), 'click', function(){
+    copyText(HASH_TAGS).then(function(ok){
+      if (ok) showToast('해시태그가 복사됐어요! 인스타·유튜브에 붙여 넣어 주세요', 3000);
+      else showToast('해시태그를 복사하지 못했어요. 길게 눌러 복사해 주세요: ' + HASH_TAGS, 4500);
+    });
+  });
+
+  /* 모든 준비가 끝난 뒤 첫 화면(또는 주소에 표시된 화면)을 그린다 */
+  initHistory();
 })();
 </script>
 </body>
