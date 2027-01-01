@@ -121,6 +121,9 @@
     box-shadow:0 3px 0 rgba(84,52,13,.08);
   }
   .auxbtn:active{transform:translateY(2px);}
+  #hashBtn{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.08rem;padding:.35em .3em;}
+  #hashBtn .tagmain{font-size:.88rem;line-height:1.15;white-space:nowrap;}
+  #hashBtn small{font-size:.66rem;font-weight:700;line-height:1.15;opacity:.8;letter-spacing:.01em;}
   .home-foot{margin-top:1.15rem;text-align:center;font-size:.85rem;font-weight:700;color:var(--ink-faint);line-height:1.65;word-break:keep-all;}
   .home-foot a{color:var(--ochre-deep);font-weight:800;text-decoration:none;}
 
@@ -365,7 +368,7 @@
 
       <div class="aux">
         <button type="button" class="auxbtn" id="shareBtn">📤 친구에게 공유</button>
-        <button type="button" class="auxbtn" id="hashBtn"># 해시태그 복사</button>
+        <button type="button" class="auxbtn" id="hashBtn"><span class="tagmain">인스타·유튜브 태그</span><small>누르면 자동 복사!</small></button>
       </div>
 
       <footer class="home-foot">
